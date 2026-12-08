@@ -1,62 +1,41 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Games Zone - Boys of KGCSC</title>
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Games - Boys of KGCSC</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header>
-        <div class="logo">
-            <img src="logo.jpg" alt="KGCSC Logo">
-            <h1>Boys of KGCSC</h1>
-        </div>
+        <div class="logo"><img src="logo.jpg"><h1>Boys of KGCSC</h1></div>
         <div class="menu-btn" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
     </header>
-
     <nav id="sidebar" class="sidebar">
         <a href="javascript:void(0)" class="closebtn" onclick="toggleMenu()">&times;</a>
         <a href="index.html"><i class="fas fa-home"></i> হোম</a>
         <a href="games.html" class="active"><i class="fas fa-gamepad"></i> গেমস জোন</a>
-        <a href="https://chat.whatsapp.com/ExPsQBleS1I7YBLDA3XM1g?s=cl&p=a&iam=2" target="_blank" style="color: #25D366;"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+        <a href="https://chat.whatsapp.com/ExPsQBleS1I7YBLDA3XM1g" target="_blank" style="color: #25D366;"><i class="fab fa-whatsapp"></i> WhatsApp</a>
     </nav>
     <div id="overlay" class="overlay" onclick="toggleMenu()"></div>
 
-    <div class="container" style="padding-top: 20px;">
-        <h2 class="section-title">🎮 গেমস জোন (১০+ গেমস)</h2>
-        
-        <!-- Main Interactive Quiz Section -->
-        <div class="game-box">
-            <h3>🚀 স্পিড কুইজ (টাইমার সহ)</h3>
-            <div class="quiz-header">
-                <span id="timeDisplay">সময়: 10s</span>
-                <span id="scoreDisplay">স্কোর: 0</span>
-            </div>
-            <div id="quizContainer">
-                <h4 id="questionText">প্রশ্ন লোড হচ্ছে...</h4>
-                <div id="optionsContainer" class="options-grid"></div>
-            </div>
-            <button id="restartBtn" onclick="startQuiz()" style="display: none; margin-top: 15px;">আবার খেলুন</button>
+    <div class="container">
+        <h2 class="section-title">🎮 মেইন কুইজ</h2>
+        <div class="tool-box">
+            <h3 id="questionText" style="color:white;"></h3>
+            <div id="optionsContainer" class="options-grid"></div>
         </div>
 
-        <!-- Other 10+ Game Links (External or Placeholder) -->
-        <h3 class="section-title" style="margin-top: 40px;">🕹️ আরও গেমস</h3>
+        <h2 class="section-title" style="margin-top:30px;">🕹️ অন্যান্য গেমস (শীঘ্রই আসছে)</h2>
         <div class="grid">
-            <a href="#" class="card c-blue"><i class="fas fa-puzzle-piece"></i><h4>পাজল গেম</h4></a>
-            <a href="#" class="card c-green"><i class="fas fa-atom"></i><h4>পিরিয়ডিক টেবিল</h4></a>
-            <a href="#" class="card c-yellow"><i class="fas fa-font"></i><h4>হ্যাংম্যান</h4></a>
-            <a href="#" class="card c-red"><i class="fas fa-user-secret"></i><h4>গেস দ্য সায়েন্টিস্ট</h4></a>
-            <a href="#" class="card c-purple"><i class="fas fa-keyboard"></i><h4>টাইপিং স্পিড</h4></a>
-            <a href="#" class="card c-pink"><i class="fas fa-brain"></i><h4>সাইন্স রিডল</h4></a>
-            <a href="#" class="card c-blue"><i class="fas fa-memory"></i><h4>মেমরি কার্ড</h4></a>
-            <a href="#" class="card c-green"><i class="fas fa-code"></i><h4>সিজার সাইফার</h4></a>
-            <a href="#" class="card c-yellow"><i class="fas fa-spell-check"></i><h4>স্পেলিং বি</h4></a>
-            <a href="#" class="card c-red"><i class="fas fa-chess"></i><h4>লজিক পাজল</h4></a>
+            <div class="card c-blue"><i class="fas fa-puzzle-piece"></i><h4>পাজল</h4></div>
+            <div class="card c-green"><i class="fas fa-atom"></i><h4>পিরিয়ডিক</h4></div>
+            <div class="card c-yellow"><i class="fas fa-font"></i><h4>হ্যাংম্যান</h4></div>
+            <div class="card c-red"><i class="fas fa-code"></i><h4>সাইফার</h4></div>
         </div>
     </div>
+    <footer><p>Boys of KGCSC (Science)</p><span class="dev-name">Developed by Foysal Raja</span></footer>
     <script src="script.js"></script>
 </body>
-                    </html>
+            </html>
