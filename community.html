@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community - Boys of KGCSC</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo"><img src="logo.jpg"><h1>Boys of KGCSC</h1></div>
+        <div class="menu-btn" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+    </header>
+    <nav id="sidebar" class="sidebar">
+        <a href="javascript:void(0)" class="closebtn" onclick="toggleMenu()">&times;</a>
+        <a href="index.html"><i class="fas fa-home"></i> হোম</a>
+        <a href="community.html" class="active"><i class="fas fa-users"></i> কমিউনিটি</a>
+    </nav>
+    <div id="overlay" class="overlay" onclick="toggleMenu()"></div>
+
+    <div class="container">
+        <h2 class="section-title">📸 ফটো ও মেমে গ্যালারি</h2>
+        <div class="grid">
+            <div class="card c-blue"><i class="fas fa-image"></i><h4>ল্যাব ফটো</h4></div>
+            <div class="card c-yellow"><i class="fas fa-laugh-beam"></i><h4>সাইন্স মেমে</h4></div>
+            <div class="card c-green"><i class="fas fa-trophy"></i><h4>সাফল্য</h4></div>
+        </div>
+
+        <h2 class="section-title">🎉 ইভেন্ট ও পোল</h2>
+        <div class="tool-box">
+            <h3>সবচেয়ে কঠিন বিষয় কোনটি?</h3>
+            <button onclick="alert('ভোট দেওয়া হয়েছে: পদার্থবিজ্ঞান')" style="margin-bottom:10px;">পদার্থবিজ্ঞান</button>
+            <button onclick="alert('ভোট দেওয়া হয়েছে: রসায়ন')" style="background:#3b82f6; margin-bottom:10px;">রসায়ন</button>
+            <button onclick="alert('ভোট দেওয়া হয়েছে: গণিত')" style="background:#8b5cf6;">গণিত</button>
+        </div>
+
+        <h2 class="section-title">📝 ফিডব্যাক ফর্ম</h2>
+        <div class="form-box">
+            <input type="text" placeholder="আপনার নাম">
+            <textarea rows="3" placeholder="আপনার মতামত লিখুন..."></textarea>
+            <button onclick="alert('ধন্যবাদ! আপনার মতামত পাঠানো হয়েছে।')">পাঠান</button>
+        </div>
+    </div>
+    <footer><p>Boys of KGCSC (Science)</p><span class="dev-name">Developed by Foysal Raja</span></footer>
+    <script src="script.js"></script>
+</body>
+              </html>
