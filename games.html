@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Games - Boys KGCSC</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo"><i class="fas fa-atom"></i><h1>Boys KGCSC</h1></div>
+        <div class="menu-btn" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+    </header>
+    <nav id="sidebar" class="sidebar">
+        <a href="javascript:void(0)" class="closebtn" onclick="toggleMenu()">&times;</a>
+        <a href="index.html"><i class="fas fa-home"></i> হোম</a>
+        <a href="tools.html"><i class="fas fa-flask"></i> সাইন্স টুলস</a>
+        <a href="games.html"><i class="fas fa-gamepad"></i> গেমস</a>
+    </nav>
+    <div id="overlay" class="overlay" onclick="toggleMenu()"></div>
+
+    <div class="container" style="padding-top: 20px;">
+        <h2 class="section-title">🎮 সাইন্স কুইজ গেম</h2>
+        <div class="tool-box">
+            <h3 id="questionText" style="margin-bottom: 15px;">লোড হচ্ছে...</h3>
+            <div id="optionsContainer"></div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+                               </html>

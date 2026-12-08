@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic - Boys KGCSC</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo"><i class="fas fa-atom"></i><h1>Boys KGCSC</h1></div>
+        <div class="menu-btn" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+    </header>
+    <nav id="sidebar" class="sidebar">
+        <a href="javascript:void(0)" class="closebtn" onclick="toggleMenu()">&times;</a>
+        <a href="index.html"><i class="fas fa-home"></i> হোম</a>
+        <a href="academic.html"><i class="fas fa-book"></i> একাডেমিক</a>
+        <a href="tools.html"><i class="fas fa-flask"></i> সাইন্স টুলস</a>
+        <a href="games.html"><i class="fas fa-gamepad"></i> গেমস</a>
+    </nav>
+    <div id="overlay" class="overlay" onclick="toggleMenu()"></div>
+
+    <div class="container" style="padding-top: 20px;">
+        <h2 class="section-title">📚 নোটস ও প্রশ্নপত্র</h2>
+        <div class="grid">
+            <a href="#" class="card c-blue"><i class="fas fa-atom"></i><span>পদার্থবিজ্ঞান</span></a>
+            <a href="#" class="card c-green"><i class="fas fa-flask"></i><span>রসায়ন</span></a>
+            <a href="#" class="card c-purple"><i class="fas fa-calculator"></i><span>গণিত</span></a>
+            <a href="#" class="card c-red"><i class="fas fa-dna"></i><span>জীববিজ্ঞান</span></a>
+            <a href="#" class="card c-yellow"><i class="fas fa-calendar-alt"></i><span>রুটিন</span></a>
+            <a href="#" class="card c-pink"><i class="fas fa-vial"></i><span>ল্যাব ম্যানুয়াল</span></a>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

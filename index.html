@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boys KGCSC (Science) - Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-atom"></i>
+            <h1>Boys KGCSC</h1>
+        </div>
+        <div class="menu-btn" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+    </header>
+
+    <!-- Sidebar Navigation -->
+    <nav id="sidebar" class="sidebar">
+        <a href="javascript:void(0)" class="closebtn" onclick="toggleMenu()">&times;</a>
+        <a href="index.html"><i class="fas fa-home"></i> হোম</a>
+        <a href="academic.html"><i class="fas fa-book"></i> একাডেমিক ও নোটস</a>
+        <a href="tools.html"><i class="fas fa-flask"></i> সাইন্স টুলস</a>
+        <a href="games.html"><i class="fas fa-gamepad"></i> গেমস ও চ্যালেঞ্জ</a>
+        <a href="community.html"><i class="fas fa-users"></i> কমিউনিটি</a>
+    </nav>
+    <div id="overlay" class="overlay" onclick="toggleMenu()"></div>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <img src="https://cdn-icons-png.flaticon.com/512/2040/2040946.png" alt="Science Logo">
+        <h2>Boys KGCSC (Science) 🔥</h2>
+        <p>"If you wish to achieve something, change your approach, not your dreams." 💪</p>
+        <p style="margin-top: 5px; font-size: 12px; color: #94a3b8;">Group Members: 83</p>
+    </div>
+
+    <div class="container">
+        <!-- Search Bar -->
+        <div class="search-container">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="সার্চ করুন (যেমন: নোট, রুটিন, কুইজ)...">
+        </div>
+
+        <h3 class="section-title">📌 কুইক অ্যাক্সেস</h3>
+        <div class="grid">
+            <a href="academic.html" class="card c-blue">
+                <i class="fas fa-book-open"></i>
+                <span>লেকচার শিট</span>
+            </a>
+            <a href="academic.html" class="card c-green">
+                <i class="fas fa-file-alt"></i>
+                <span>প্রশ্নপত্র</span>
+            </a>
+            <a href="tools.html" class="card c-yellow">
+                <i class="fas fa-calculator"></i>
+                <span>ক্যালকুলেটর</span>
+            </a>
+            <a href="games.html" class="card c-purple">
+                <i class="fas fa-brain"></i>
+                <span>সাইন্স কুইজ</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>Boys KGCSC (Science) - Official Hub</p>
+        <span class="dev-name">Developed by Foysal Raja</span>
+        <p class="copy">&copy; 2024 All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+          </html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Science Tools - Boys KGCSC</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo"><i class="fas fa-atom"></i><h1>Boys KGCSC</h1></div>
+        <div class="menu-btn" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+    </header>
+    <nav id="sidebar" class="sidebar">
+        <a href="javascript:void(0)" class="closebtn" onclick="toggleMenu()">&times;</a>
+        <a href="index.html"><i class="fas fa-home"></i> হোম</a>
+        <a href="tools.html"><i class="fas fa-flask"></i> সাইন্স টুলস</a>
+        <a href="games.html"><i class="fas fa-gamepad"></i> গেমস</a>
+    </nav>
+    <div id="overlay" class="overlay" onclick="toggleMenu()"></div>
+
+    <div class="container" style="padding-top: 20px;">
+        <h2 class="section-title">🧪 ইন্টারঅ্যাক্টিভ সাইন্স টুলস</h2>
+        
+        <!-- Unit Converter -->
+        <div class="tool-box">
+            <h4>📏 ইউনিট কনভার্টার (মিটার থেকে ফুট)</h4>
+            <input type="number" id="unitInput" placeholder="মিটার লিখুন">
+            <button onclick="convertUnit()">কনভার্ট করুন</button>
+            <div class="result" id="unitResult"></div>
+        </div>
+
+        <!-- Password Generator -->
+        <div class="tool-box">
+            <h4>🔐 পাসওয়ার্ড জেনারেটর</h4>
+            <button onclick="generatePassword()">নতুন পাসওয়ার্ড তৈরি করুন</button>
+            <div class="result" id="passResult"></div>
+        </div>
+
+        <!-- Molar Mass (Demo) -->
+        <div class="tool-box">
+            <h4>⚗️ মোলার ম্যাস ক্যালকুলেটর (পানি)</h4>
+            <input type="number" id="massInput" placeholder="মোলের পরিমাণ লিখুন">
+            <button onclick="calcMolarMass()">হিসাব করুন</button>
+            <div class="result" id="massResult"></div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
