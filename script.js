@@ -109,3 +109,108 @@ function endQuiz() {
 if (document.getElementById('quizContainer')) {
     startQuiz();
 }
+// ==========================================
+// নতুন সাইন্স টুলস এর লজিক
+// ==========================================
+
+// ১. সায়েন্টিফিক ক্যালকুলেটর (Basic Math)
+function calculate() {
+    const expression = document.getElementById('calcInput').value;
+    try {
+        // শুধুমাত্র সংখ্যা এবং ম্যাথ অপারেটর এলাউ করা হচ্ছে
+        if (/^[0-9+\-*/().\s]+$/.test(expression)) {
+            const result = Function('"use strict";return (' + expression + ')')();
+            document.getElementById('calcResult').innerText = "ফলাফল: " + result;
+        } else {
+            document.getElementById('calcResult').innerText = "শুধু সংখ্যা ও (+ - * /) ব্যবহার করুন!";
+        }
+    } catch (error) {
+        document.getElementById('calcResult').innerText = "ভুল এক্সপ্রেশন!";
+    }
+}
+
+// ২. ইউনিট কনভার্টার
+function convertUnit() {
+    const val = document.getElementById('unitInput').value;
+    if (val) {
+        const result = (val * 3.28084).toFixed(2);
+        document.getElementById('unitResult').innerText = `${val} মিটার = ${result} ফুট`;
+    }
+}
+
+// ৩. BMI ক্যালকুলেটর
+function calcBMI() {
+    const w = parseFloat(document.getElementById('weight').value);
+    const h = parseFloat(document.getElementById('height').value);
+    if (w && h) {
+        const bmi = (w / (h * h)).toFixed(1);
+        let status = "";
+        if (bmi < 18.5) status = "কম ওজন (Underweight)";
+        else if (bmi >= 18.5 && bmi < 24.9) status = "স্বাভাবিক (Normal)";
+        else if (bmi >= 25 && bmi < 29.9) status = "বেশি ওজন (Overweight)";
+        else status = "অতিরিক্ত ওজন (Obese)";
+        
+        document.getElementById('bmiResult').innerText = `আপনার BMI: ${bmi} (${status})`;
+    } else {
+        document.getElementById('bmiResult').innerText = "সব তথ্য দিন!";
+    }
+}
+
+// ৪. পাসওয়ার্ড জেনারেটর
+function generatePassword() {
+    const length = 14;
+    const charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*";
+    let password = "";
+    for (let i = 0, n = charset.length; i < length; ++i) {
+        password += charset.charAt(Math.floor(Math.random() * n));
+    }
+    document.getElementById('passResult').innerText = password;
+}
+
+// ৫. বয়স ক্যালকুলেটর
+function calculateAge() {
+    const dob = document.getElementById('dobInput').value;
+    if (dob) {
+        const birthDate = new Date(dob);
+        const today = new Date();
+        let age = today.getFullYear() - birthDate.getFullYear();
+        const m = today.getMonth() - birthDate.getMonth();
+        if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+            age--;
+        }
+        document.getElementById('ageResult').innerText = `আপনার বয়স: ${age} বছর`;
+    } else {
+        document.getElementById('ageResult').innerText = "জন্ম তারিখ দিন!";
+    }
+}
+
+// ৬. এলিমেন্ট ইনফো (ডেমো ডাটাবেস)
+const elements = {
+    "H": "হাইড্রোজেন - পারমাণবিক সংখ্যা: 1, ভর: 1.008",
+    "O": "অক্সিজেন - পারমাণবিক সংখ্যা: 8, ভর: 15.999",
+    "Na": "সোডিয়াম - পারমাণবিক সংখ্যা: 11, ভর: 22.990",
+    "C": "কার্বন - পারমাণবিক সংখ্যা: 6, ভর: 12.011",
+    "N": "নাইট্রোজেন - পারমাণবিক সংখ্যা: 7, ভর: 14.007",
+    "Fe": "আয়রন - পারমাণবিক সংখ্যা: 26, ভর: 55.845"
+};
+
+function getElementInfo() {
+    const input = document.getElementById('elementInput').value.trim();
+    const symbol = input.charAt(0).toUpperCase() + input.slice(1).toLowerCase();
+    
+    if (elements[symbol]) {
+        document.getElementById('elementResult').innerText = elements[symbol];
+    } else {
+        document.getElementById('elementResult').innerText = "দুঃখিত, এই এলিমেন্টটি ডেমোতে নেই! (যেমন: H, O, Na, C, N, Fe)";
+    }
+}
+
+// ৭. টেক্সট কেস কনভার্টার
+function convertCase() {
+    const text = document.getElementById('textInput').value;
+    if (text) {
+        // প্রথম অক্ষর বড় হাতের, বাকিগুলো ছোট
+        let titleCase = text.toLowerCase().split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+        document.getElementById('caseResult').innerText = titleCase;
+    }
+            }
