@@ -1,99 +1,63 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Science Tools - Boys of KGCSC</title>
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tools - Boys of KGCSC</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header>
-        <div class="logo">
-            <img src="logo.jpg" alt="KGCSC Logo">
-            <h1>Boys of KGCSC</h1>
-        </div>
+        <div class="logo"><img src="logo.jpg"><h1>Boys of KGCSC</h1></div>
         <div class="menu-btn" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
     </header>
-
     <nav id="sidebar" class="sidebar">
         <a href="javascript:void(0)" class="closebtn" onclick="toggleMenu()">&times;</a>
         <a href="index.html"><i class="fas fa-home"></i> হোম</a>
-        <a href="academic.html"><i class="fas fa-book"></i> একাডেমিক</a>
-        <a href="games.html"><i class="fas fa-gamepad"></i> গেমস জোন</a>
         <a href="tools.html" class="active"><i class="fas fa-tools"></i> সাইন্স টুলস</a>
-        <a href="https://chat.whatsapp.com/ExPsQBleS1I7YBLDA3XM1g?s=cl&p=a&iam=2" target="_blank" style="color: #25D366;"><i class="fab fa-whatsapp"></i> WhatsApp গ্রুপ</a>
     </nav>
     <div id="overlay" class="overlay" onclick="toggleMenu()"></div>
 
-    <div class="container" style="padding-top: 20px;">
-        <h2 class="section-title">⚙️ অ্যাডভান্সড সাইন্স টুলস</h2>
+    <div class="container">
+        <h2 class="section-title">⚙️ সাইন্স টুলস</h2>
         
-        <!-- ১. সায়েন্টিফিক ক্যালকুলেটর -->
         <div class="tool-box">
-            <h3><i class="fas fa-calculator c-blue"></i> সায়েন্টিফিক ক্যালকুলেটর</h3>
-            <input type="text" id="calcInput" placeholder="যেমন: 5 + 5 * 2 / sin(30)">
+            <h3>🧮 ক্যালকুলেটর</h3>
+            <input type="text" id="calcInput" placeholder="যেমন: 5 + 5 * 2">
             <button onclick="calculate()">হিসাব করুন</button>
             <div class="result" id="calcResult"></div>
         </div>
 
-        <!-- ২. ইউনিট কনভার্টার -->
         <div class="tool-box">
-            <h3><i class="fas fa-exchange-alt c-green"></i> ইউনিট কনভার্টার (মিটার ↔ ফুট)</h3>
-            <input type="number" id="unitInput" placeholder="মিটারে মান লিখুন">
-            <button onclick="convertUnit()">ফুটে কনভার্ট করুন</button>
+            <h3>📏 ইউনিট কনভার্টার</h3>
+            <input type="number" id="unitInput" placeholder="মিটার লিখুন">
+            <button onclick="convertUnit()">ফুটে দেখুন</button>
             <div class="result" id="unitResult"></div>
         </div>
 
-        <!-- ৩. BMI ক্যালকুলেটর -->
         <div class="tool-box">
-            <h3><i class="fas fa-heartbeat c-red"></i> BMI ক্যালকুলেটর</h3>
+            <h3>❤️ BMI ক্যালকুলেটর</h3>
             <input type="number" id="weight" placeholder="ওজন (কেজি)">
-            <input type="number" id="height" placeholder="উচ্চতা (মিটার, যেমন: 1.65)">
+            <input type="number" id="height" placeholder="উচ্চতা (মিটার)">
             <button onclick="calcBMI()">BMI বের করুন</button>
             <div class="result" id="bmiResult"></div>
         </div>
 
-        <!-- ৪. পাসওয়ার্ড জেনারেটর -->
         <div class="tool-box">
-            <h3><i class="fas fa-key c-yellow"></i> স্ট্রং পাসওয়ার্ড জেনারেটর</h3>
-            <button onclick="generatePassword()">নতুন পাসওয়ার্ড তৈরি করুন</button>
+            <h3>🔑 পাসওয়ার্ড জেনারেটর</h3>
+            <button onclick="generatePassword()">তৈরি করুন</button>
             <div class="result" id="passResult" style="word-break: break-all;"></div>
         </div>
 
-        <!-- ৫. বয়স ক্যালকুলেটর -->
         <div class="tool-box">
-            <h3><i class="fas fa-birthday-cake c-pink"></i> আপনার সঠিক বয়স কত?</h3>
+            <h3>🎂 বয়স ক্যালকুলেটর</h3>
             <input type="date" id="dobInput">
-            <button onclick="calculateAge()">বয়স বের করুন</button>
+            <button onclick="calculateAge()">বয়স দেখুন</button>
             <div class="result" id="ageResult"></div>
         </div>
-
-        <!-- ৬. পিরিয়ডিক টেবিল (ডেমো তথ্য) -->
-        <div class="tool-box">
-            <h3><i class="fas fa-atom c-purple"></i> এলিমেন্ট ইনফো (যেমন: H, O, Na)</h3>
-            <input type="text" id="elementInput" placeholder="এলিমেন্টের প্রতীক লিখুন">
-            <button onclick="getElementInfo()">তথ্য দেখুন</button>
-            <div class="result" id="elementResult" style="font-size: 14px; text-align: left;"></div>
-        </div>
-
-        <!-- ৭. টেক্সট কেস কনভার্টার -->
-        <div class="tool-box">
-            <h3><i class="fas fa-font c-blue"></i> কেস কনভার্টার (Text Case)</h3>
-            <input type="text" id="textInput" placeholder="ইংরেজি বড় হাতের বা ছোট হাতের লেখা দিন">
-            <button onclick="convertCase()">কনভার্ট করুন</button>
-            <div class="result" id="caseResult"></div>
-        </div>
-
     </div>
-
-    <footer>
-        <p>Boys of KGCSC (Science) - Official Hub</p>
-        <span class="dev-name">Developed by Foysal Raja</span>
-        <p class="copy">&copy; 2024 All Rights Reserved.</p>
-    </footer>
-
+    <footer><p>Boys of KGCSC (Science)</p><span class="dev-name">Developed by Foysal Raja</span></footer>
     <script src="script.js"></script>
 </body>
 </html>
