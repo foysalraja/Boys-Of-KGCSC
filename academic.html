@@ -1,11 +1,32 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Academic - Boys of KGCSC</title>
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <style>
+        /* এই পেজের জন্য কিছু এক্সট্রা স্টাইল */
+        .subject-box {
+            background: var(--card-bg); border-radius: 12px; padding: 20px; 
+            margin-bottom: 20px; border: 1px solid #334155;
+        }
+        .subject-header {
+            display: flex; align-items: center; gap: 10px; font-size: 20px; 
+            font-weight: bold; margin-bottom: 15px; border-bottom: 1px solid #334155; padding-bottom: 10px;
+        }
+        .btn-group { display: flex; gap: 10px; }
+        .btn-group a {
+            flex: 1; text-align: center; padding: 10px; border-radius: 8px; 
+            text-decoration: none; font-weight: bold; font-size: 14px; color: white;
+        }
+        .btn-upload { background: #3b82f6; }
+        .btn-upload:hover { background: #2563eb; }
+        .btn-view { background: #10b981; }
+        .btn-view:hover { background: #059669; }
+    </style>
 </head>
 <body>
     <header>
@@ -16,23 +37,81 @@
         <a href="javascript:void(0)" class="closebtn" onclick="toggleMenu()">&times;</a>
         <a href="index.html"><i class="fas fa-home"></i> হোম</a>
         <a href="academic.html" class="active"><i class="fas fa-book"></i> একাডেমিক</a>
+        <a href="games.html"><i class="fas fa-gamepad"></i> গেমস জোন</a>
+        <a href="tools.html"><i class="fas fa-tools"></i> সাইন্স টুলস</a>
+        <a href="community.html"><i class="fas fa-users"></i> কমিউনিটি</a>
+        <a href="https://chat.whatsapp.com/ExPsQBleS1I7YBLDA3XM1g" target="_blank" style="color: #25D366;"><i class="fab fa-whatsapp"></i> WhatsApp</a>
     </nav>
     <div id="overlay" class="overlay" onclick="toggleMenu()"></div>
 
     <div class="container">
-        <h2 class="section-title">📚 নোটস ও প্রশ্নপত্র</h2>
-        <div class="grid">
-            <a href="#" class="card c-blue"><i class="fas fa-atom"></i><h4>পদার্থবিজ্ঞান</h4></a>
-            <a href="#" class="card c-green"><i class="fas fa-flask"></i><h4>রসায়ন</h4></a>
-            <a href="#" class="card c-purple"><i class="fas fa-calculator"></i><h4>গণিত</h4></a>
-            <a href="#" class="card c-red"><i class="fas fa-dna"></i><h4>জীববিজ্ঞান</h4></a>
+        <h2 class="section-title">📚 নোটস ও প্রশ্নপত্র (HSC)</h2>
+        <p style="color: #94a3b8; margin-bottom: 20px; font-size: 14px;">
+            * যেকোনো বিষয়ের নোট দিতে "নোট আপলোড" এ ক্লিক করুন এবং সবার নোট দেখতে "নোট দেখুন" এ ক্লিক করুন।
+        </p>
+
+        <!-- পদার্থবিজ্ঞান -->
+        <div class="subject-box">
+            <div class="subject-header c-blue"><i class="fas fa-atom"></i> পদার্থবিজ্ঞান</div>
+            <div class="btn-group">
+                <a href="#" class="btn-upload" target="_blank">নোট আপলোড</a>
+                <a href="#" class="btn-view" target="_blank">নোট দেখুন</a>
+            </div>
         </div>
-        <div class="tool-box" style="margin-top:20px; text-align:center;">
-            <h3>📅 ক্লাস রুটিন</h3>
-            <p style="color:#94a3b8; margin-bottom:10px;">রুটিন ডাউনলোড করতে বাটনে ক্লিক করুন</p>
-            <a href="#" class="btn btn-primary" style="width:100%; display:block;">ডাউনলোড রুটিন</a>
+
+        <!-- রসায়ন -->
+        <div class="subject-box">
+            <div class="subject-header c-green"><i class="fas fa-flask"></i> রসায়ন</div>
+            <div class="btn-group">
+                <a href="#" class="btn-upload" target="_blank">নোট আপলোড</a>
+                <a href="#" class="btn-view" target="_blank">নোট দেখুন</a>
+            </div>
+        </div>
+
+        <!-- গণিত -->
+        <div class="subject-box">
+            <div class="subject-header c-purple"><i class="fas fa-calculator"></i> উচ্চতর গণিত</div>
+            <div class="btn-group">
+                <a href="#" class="btn-upload" target="_blank">নোট আপলোড</a>
+                <a href="#" class="btn-view" target="_blank">নোট দেখুন</a>
+            </div>
+        </div>
+
+        <!-- জীববিজ্ঞান -->
+        <div class="subject-box">
+            <div class="subject-header c-red"><i class="fas fa-dna"></i> জীববিজ্ঞান</div>
+            <div class="btn-group">
+                <a href="#" class="btn-upload" target="_blank">নোট আপলোড</a>
+                <a href="#" class="btn-view" target="_blank">নোট দেখুন</a>
+            </div>
+        </div>
+
+        <!-- ইংরেজি -->
+        <div class="subject-box">
+            <div class="subject-header c-yellow"><i class="fas fa-language"></i> ইংরেজি</div>
+            <div class="btn-group">
+                <a href="#" class="btn-upload" target="_blank">নোট আপলোড</a>
+                <a href="#" class="btn-view" target="_blank">নোট দেখুন</a>
+            </div>
+        </div>
+
+        <!-- আইসিটি -->
+        <div class="subject-box">
+            <div class="subject-header c-pink"><i class="fas fa-laptop-code"></i> তথ্য ও যোগাযোগ প্রযুক্তি (ICT)</div>
+            <div class="btn-group">
+                <a href="#" class="btn-upload" target="_blank">নোট আপলোড</a>
+                <a href="#" class="btn-view" target="_blank">নোট দেখুন</a>
+            </div>
+        </div>
+
+        <!-- ক্লাস রুটিন -->
+        <h2 class="section-title" style="margin-top: 40px;">📅 ক্লাস রুটিন</h2>
+        <div class="tool-box" style="text-align:center;">
+            <p style="color:#94a3b8; margin-bottom:15px;">রুটিন ডাউনলোড করতে বাটনে ক্লিক করুন</p>
+            <a href="#" target="_blank" class="btn btn-primary" style="display:block; width:100%;">ডাউনলোড রুটিন</a>
         </div>
     </div>
+
     <footer><p>Boys of KGCSC (Science)</p><span class="dev-name">Developed by Foysal Raja</span></footer>
     <script src="script.js"></script>
 </body>
