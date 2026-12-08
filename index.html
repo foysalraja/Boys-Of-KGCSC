@@ -1,78 +1,54 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Boys of KGCSC - Official Hub</title>
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boys of KGCSC</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-    <!-- Top Navigation Bar -->
     <header>
-        <div class="logo">
-            <!-- এখানে আপনার লোগো বসানো হয়েছে -->
-            <img src="logo.jpg" alt="KGCSC Logo">
-            <h1>Boys of KGCSC</h1>
-        </div>
-        <div class="menu-btn" onclick="toggleMenu()">
-            <i class="fas fa-bars"></i>
-        </div>
+        <div class="logo"><img src="logo.jpg"><h1>Boys of KGCSC</h1></div>
+        <div class="menu-btn" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
     </header>
-
-    <!-- Sidebar Navigation -->
     <nav id="sidebar" class="sidebar">
         <a href="javascript:void(0)" class="closebtn" onclick="toggleMenu()">&times;</a>
         <a href="index.html" class="active"><i class="fas fa-home"></i> হোম</a>
         <a href="academic.html"><i class="fas fa-book"></i> একাডেমিক</a>
         <a href="games.html"><i class="fas fa-gamepad"></i> গেমস জোন</a>
         <a href="tools.html"><i class="fas fa-tools"></i> সাইন্স টুলস</a>
-        <a href="https://chat.whatsapp.com/ExPsQBleS1I7YBLDA3XM1g?s=cl&p=a&iam=2" target="_blank" style="color: #25D366;"><i class="fab fa-whatsapp"></i> WhatsApp গ্রুপ</a>
+        <a href="community.html"><i class="fas fa-users"></i> কমিউনিটি</a>
+        <a href="https://chat.whatsapp.com/ExPsQBleS1I7YBLDA3XM1g" target="_blank" style="color: #25D366;"><i class="fab fa-whatsapp"></i> WhatsApp</a>
     </nav>
     <div id="overlay" class="overlay" onclick="toggleMenu()"></div>
 
-    <!-- Hero Section -->
     <section class="hero">
-        <div class="hero-content">
-            <img src="logo.jpg" alt="Science Logo" class="hero-logo">
-            <h2>Welcome to Boys of KGCSC</h2>
-            <p>"If you wish to achieve something, change your approach, not your dreams."</p>
-            <div class="hero-buttons">
-                <a href="games.html" class="btn btn-primary"><i class="fas fa-play"></i> খেলুন</a>
-                <a href="https://chat.whatsapp.com/ExPsQBleS1I7YBLDA3XM1g?s=cl&p=a&iam=2" target="_blank" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> গ্রুপে জয়েন করুন</a>
-            </div>
-        </div>
-    </section>
+    <img src="logo.jpg" class="hero-logo">
+    <h2>Welcome to Boys of KGCSC</h2>
+    <p>"Change your approach, not your dreams."</p>
+    
+    <!-- ⏰ এখানে লাইভ ঘড়ি বসানো হলো -->
+    <div id="liveClock" style="margin: 15px auto; padding: 10px 20px; background: #1e293b; border-radius: 30px; display: inline-block; font-size: 18px; font-weight: bold; border: 1px solid #10b981; color: #fff; box-shadow: 0 4px 10px rgba(16,185,129,0.2);">
+        <!-- জাভাস্ক্রিপ্ট এখানে ঘড়ি লোড করবে -->
+    </div>
+
+    <div class="hero-buttons" style="margin-top: 10px;">
+        <a href="games.html" class="btn btn-primary"><i class="fas fa-play"></i> খেলুন</a>
+        <a href="https://chat.whatsapp.com/ExPsQBleS1I7YBLDA3XM1g" target="_blank" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+    </div>
+        </section>
 
     <div class="container">
         <h3 class="section-title">🔥 এক্সপ্লোর করুন</h3>
         <div class="grid">
-            <a href="academic.html" class="card c-blue">
-                <i class="fas fa-file-alt"></i>
-                <h4>নোটস ও প্রশ্ন</h4>
-                <p>লেকচার শিট, রুটিন</p>
-            </a>
-            <a href="games.html" class="card c-purple">
-                <i class="fas fa-brain"></i>
-                <h4>কুইজ ও গেমস</h4>
-                <p>বুদ্ধি পরীক্ষা করুন</p>
-            </a>
-            <a href="tools.html" class="card c-green">
-                <i class="fas fa-calculator"></i>
-                <h4>সাইন্স টুলস</h4>
-                <p>ক্যালকুলেটর ও কনভার্টার</p>
-            </a>
+            <a href="academic.html" class="card c-blue"><i class="fas fa-file-alt"></i><h4>নোটস</h4><p>লেকচার শিট</p></a>
+            <a href="games.html" class="card c-purple"><i class="fas fa-brain"></i><h4>গেমস</h4><p>কুইজ খেলুন</p></a>
+            <a href="tools.html" class="card c-green"><i class="fas fa-calculator"></i><h4>টুলস</h4><p>ক্যালকুলেটর</p></a>
+            <a href="community.html" class="card c-pink"><i class="fas fa-images"></i><h4>গ্যালারি</h4><p>মেমে ও ছবি</p></a>
         </div>
     </div>
-
-    <footer>
-        <p>Boys of KGCSC (Science) - Official Hub</p>
-        <span class="dev-name">Developed by Foysal Raja</span>
-        <p class="copy">&copy; 2024 All Rights Reserved.</p>
-    </footer>
-
+    <footer><p>Boys of KGCSC (Science)</p><span class="dev-name">Developed by Foysal Raja</span></footer>
     <script src="script.js"></script>
 </body>
-                                                   </html>
+</html>
