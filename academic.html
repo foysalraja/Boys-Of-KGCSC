@@ -1,118 +1,166 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Academic - Boys of KGCSC</title>
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <style>
-        /* এই পেজের জন্য কিছু এক্সট্রা স্টাইল */
-        .subject-box {
-            background: var(--card-bg); border-radius: 12px; padding: 20px; 
-            margin-bottom: 20px; border: 1px solid #334155;
-        }
-        .subject-header {
-            display: flex; align-items: center; gap: 10px; font-size: 20px; 
-            font-weight: bold; margin-bottom: 15px; border-bottom: 1px solid #334155; padding-bottom: 10px;
-        }
-        .btn-group { display: flex; gap: 10px; }
-        .btn-group a {
-            flex: 1; text-align: center; padding: 10px; border-radius: 8px; 
-            text-decoration: none; font-weight: bold; font-size: 14px; color: white;
-        }
-        .btn-upload { background: #3b82f6; }
-        .btn-upload:hover { background: #2563eb; }
-        .btn-view { background: #10b981; }
-        .btn-view:hover { background: #059669; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Academic Hub — Boys KGCSC (Science)</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <header>
-        <div class="logo"><img src="logo.jpg"><h1>Boys of KGCSC</h1></div>
-        <div class="menu-btn" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
-    </header>
-    <nav id="sidebar" class="sidebar">
-        <a href="javascript:void(0)" class="closebtn" onclick="toggleMenu()">&times;</a>
-        <a href="index.html"><i class="fas fa-home"></i> হোম</a>
-        <a href="academic.html" class="active"><i class="fas fa-book"></i> একাডেমিক</a>
-        <a href="games.html"><i class="fas fa-gamepad"></i> গেমস জোন</a>
-        <a href="tools.html"><i class="fas fa-tools"></i> সাইন্স টুলস</a>
-        <a href="community.html"><i class="fas fa-users"></i> কমিউনিটি</a>
-        <a href="https://chat.whatsapp.com/ExPsQBleS1I7YBLDA3XM1g" target="_blank" style="color: #25D366;"><i class="fab fa-whatsapp"></i> WhatsApp</a>
-    </nav>
-    <div id="overlay" class="overlay" onclick="toggleMenu()"></div>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <img src="logo.jpg" alt="Boys KGCSC Logo" />
+        <span>Boys KGCSC (Science)</span>
+      </a>
+      <button id="menuToggle" class="menu-toggle" aria-label="Menu">☰</button>
+      <div id="navLinks" class="nav-links">
+        <a href="index.html">হোম</a>
+        <a href="academic.html">একাডেমিক হাব</a>
+        <a href="tools.html">সায়েন্স ও স্টুডেন্ট টুলস</a>
+        <a href="games.html">ব্রেইন গেম ও কুইজ</a>
+        <a href="community.html">কমিউনিটি</a>
+      </div>
+    </div>
+  </nav>
 
-    <div class="container">
-        <h2 class="section-title">📚 নোটস ও প্রশ্নপত্র (HSC)</h2>
-        <p style="color: #94a3b8; margin-bottom: 20px; font-size: 14px;">
-            * যেকোনো বিষয়ের নোট দিতে "নোট আপলোড" এ ক্লিক করুন এবং সবার নোট দেখতে "নোট দেখুন" এ ক্লিক করুন।
-        </p>
-
-        <!-- পদার্থবিজ্ঞান -->
-        <div class="subject-box">
-            <div class="subject-header c-blue"><i class="fas fa-atom"></i> পদার্থবিজ্ঞান</div>
-            <div class="btn-group">
-                <a href="#" class="btn-upload" target="_blank">নোট আপলোড</a>
-                <a href="#" class="btn-view" target="_blank">নোট দেখুন</a>
-            </div>
-        </div>
-
-        <!-- রসায়ন -->
-        <div class="subject-box">
-            <div class="subject-header c-green"><i class="fas fa-flask"></i> রসায়ন</div>
-            <div class="btn-group">
-                <a href="#" class="btn-upload" target="_blank">নোট আপলোড</a>
-                <a href="#" class="btn-view" target="_blank">নোট দেখুন</a>
-            </div>
-        </div>
-
-        <!-- গণিত -->
-        <div class="subject-box">
-            <div class="subject-header c-purple"><i class="fas fa-calculator"></i> উচ্চতর গণিত</div>
-            <div class="btn-group">
-                <a href="#" class="btn-upload" target="_blank">নোট আপলোড</a>
-                <a href="#" class="btn-view" target="_blank">নোট দেখুন</a>
-            </div>
-        </div>
-
-        <!-- জীববিজ্ঞান -->
-        <div class="subject-box">
-            <div class="subject-header c-red"><i class="fas fa-dna"></i> জীববিজ্ঞান</div>
-            <div class="btn-group">
-                <a href="#" class="btn-upload" target="_blank">নোট আপলোড</a>
-                <a href="#" class="btn-view" target="_blank">নোট দেখুন</a>
-            </div>
-        </div>
-
-        <!-- ইংরেজি -->
-        <div class="subject-box">
-            <div class="subject-header c-yellow"><i class="fas fa-language"></i> ইংরেজি</div>
-            <div class="btn-group">
-                <a href="#" class="btn-upload" target="_blank">নোট আপলোড</a>
-                <a href="#" class="btn-view" target="_blank">নোট দেখুন</a>
-            </div>
-        </div>
-
-        <!-- আইসিটি -->
-        <div class="subject-box">
-            <div class="subject-header c-pink"><i class="fas fa-laptop-code"></i> তথ্য ও যোগাযোগ প্রযুক্তি (ICT)</div>
-            <div class="btn-group">
-                <a href="#" class="btn-upload" target="_blank">নোট আপলোড</a>
-                <a href="#" class="btn-view" target="_blank">নোট দেখুন</a>
-            </div>
-        </div>
-
-        <!-- ক্লাস রুটিন -->
-        <h2 class="section-title" style="margin-top: 40px;">📅 ক্লাস রুটিন</h2>
-        <div class="tool-box" style="text-align:center;">
-            <p style="color:#94a3b8; margin-bottom:15px;">রুটিন ডাউনলোড করতে বাটনে ক্লিক করুন</p>
-            <a href="#" target="_blank" class="btn btn-primary" style="display:block; width:100%;">ডাউনলোড রুটিন</a>
-        </div>
+  <main class="container">
+    <div class="section-header">
+      <div>
+        <span class="badge">📚 Academic Hub</span>
+        <h1>নোট, বোর্ড প্রশ্ন, সাজেশন, ফর্মুলা ও ল্যাব গাইড</h1>
+      </div>
     </div>
 
-    <footer><p>Boys of KGCSC (Science)</p><span class="dev-name">Developed by Foysal Raja</span></footer>
-    <script src="script.js"></script>
+    <!-- সাবজেক্ট ফিল্টারিং ও সার্চ -->
+    <div class="toolbar">
+      <input id="searchRes" type="text" class="input" placeholder="টপিক, বোর্ড প্রশ্ন বা সাজেশন খোঁজো..." />
+      <div id="subPills" class="pill-group">
+        <button class="pill active" data-sub="ALL">সব</button>
+        <button class="pill" data-sub="Physics">Physics</button>
+        <button class="pill" data-sub="Chemistry">Chemistry</button>
+        <button class="pill" data-sub="Higher Math">Higher Math</button>
+        <button class="pill" data-sub="Biology">Biology</button>
+        <button class="pill" data-sub="ICT">ICT</button>
+      </div>
+    </div>
+
+    <div id="resGrid" class="grid-3"></div>
+
+    <!-- HSC Science ফর্মুলা ও শর্টকাট শিট -->
+    <section id="formula-section" class="card" style="margin-bottom:2.1rem;">
+      <div class="section-header" style="margin-bottom:0.2rem;">
+        <h2>📐 HSC Science ফর্মুলা ও শর্টকাট শিট</h2>
+        <span class="tag">Quick Revision</span>
+      </div>
+      <div class="grid-2" style="margin-bottom:0;">
+        <div style="display:flex; flex-direction:column; gap:0.5rem;">
+          <div class="formula-line"><strong>Physics:</strong> $v = u + at$, $s = ut + \frac{1}{2}at^2$, $F = ma$, $\tau = r \times F$</div>
+          <div class="formula-line"><strong>Higher Math:</strong> $\frac{d}{dx}(x^n) = nx^{n-1}$, $\int x^n\,dx = \frac{x^{n+1}}{n+1} + c$, মূলদ্বয়ের যোগফল $= -\frac{b}{a}$</div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:0.5rem;">
+          <div class="formula-line"><strong>Chemistry:</strong> $PV = nRT$, $n = \frac{w}{M}$, $\text{pH} = -\log_{10}[\text{H}^+]$</div>
+          <div class="formula-line"><strong>ICT:</strong> ডিমরগ্যান: $(A+B)' = A'\cdot B'$, $(A\cdot B)' = A' + B'$; ফুল অ্যাডার: $S = A \oplus B \oplus C_{in}$</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ল্যাব ও প্র্যাকটিক্যাল গাইড -->
+    <section id="routine-section" class="grid-2">
+      <div class="card">
+        <span class="tag">Practical Guide</span>
+        <h3>🧪 ব্যবহারিক খাতা লেখার নিয়ম</h3>
+        <p>১. ডান পৃষ্ঠায় উদ্দেশ্য, তত্ত্ব, যন্ত্রপাতি, কার্যপদ্ধতি ও সতর্কতা; বাম পৃষ্ঠায় পর্যবেক্ষণ ছক, হিসাব ও গ্রাফ।</p>
+        <p>২. একক (SI Unit) ও সিগনিফিক্যান্ট ফিগার ঠিক রাখো, কাটাকাটি এড়িয়ে পেন্সিলে গ্রাফ আঁকো।</p>
+      </div>
+      <div class="card">
+        <span class="tag">Viva Tips</span>
+        <h3>🎤 ভাইভা টিপস ও কাস্টম ড্রাইভ নোট</h3>
+        <p>যন্ত্রের মূল নীতি, সূত্রের চলকগুলোর অর্থ এবং সম্ভাব্য ত্রুটির কারণ পরিষ্কারভাবে বলার অনুশীলন করো।</p>
+        <div class="toolbar" style="margin-top:0.35rem; margin-bottom:0;">
+          <input id="customLinkTitle" type="text" class="input" placeholder="নোট বা ড্রাইভ লিংকের নাম" />
+          <input id="customLinkUrl" type="text" class="input" placeholder="https://drive.google.com/..." />
+          <button id="addDriveBtn" class="btn btn-primary">যুক্ত করো</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Boys KGCSC (Science) Academic Hub
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    const DRIVE_KEY = "kgcsc_drive_items_v1";
+    const defaultAcademicItems = [
+      { title: "Physics — ভেক্টর, গতিবিদ্যা ও বোর্ড প্রশ্ন", subject: "Physics", kind: "Note & Board Q", url: "#" },
+      { title: "Chemistry — পরিমাণগত রসায়ন ও জৈব যৌগ শিট", subject: "Chemistry", kind: "Suggestion", url: "#" },
+      { title: "Higher Math — ম্যাট্রিক্স, ক্যালকুলাস ও কনিক্স", subject: "Higher Math", kind: "Formula & Q", url: "#" },
+      { title: "Biology — কোষ বিভাজন, জেনেটিক্স ও মানব শরীরতত্ত্ব", subject: "Biology", kind: "Lecture Note", url: "#" },
+      { title: "ICT — সংখ্যা পদ্ধতি, লজিক গেট ও C প্রোগ্রামিং", subject: "ICT", kind: "Exam Guide", url: "#" }
+    ];
+
+    let activeSub = "ALL";
+
+    function getAcademicItems() {
+      try {
+        const extra = JSON.parse(localStorage.getItem(DRIVE_KEY) || "[]");
+        return [...extra, ...defaultAcademicItems];
+      } catch {
+        return [...defaultAcademicItems];
+      }
+    }
+
+    function renderAcademic() {
+      const q = document.getElementById("searchRes").value.trim().toLowerCase();
+      const grid = document.getElementById("resGrid");
+      const list = getAcademicItems().filter((item) => {
+        const okSub = activeSub === "ALL" || item.subject === activeSub;
+        const okQ = !q || item.title.toLowerCase().includes(q) || item.subject.toLowerCase().includes(q);
+        return okSub && okQ;
+      });
+
+      grid.innerHTML = list.map((item) => `
+        <div class="card">
+          <span class="tag">${item.subject} • ${item.kind}</span>
+          <h3>${item.title}</h3>
+          <p>ড্রাইভ লিংক বা নোট রেফারেন্স সংরক্ষিত আছে।</p>
+          <div class="btn-row" style="margin-top:auto;">
+            <button class="btn btn-ghost" style="padding:0.4rem 0.75rem; font-size:0.84rem;" onclick="copyText('${item.title} (${item.url})', 'লিংক/তথ্য কপি হয়েছে!')">কপি করো</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("searchRes").addEventListener("input", renderAcademic);
+    document.querySelectorAll("#subPills .pill").forEach((p) => {
+      p.addEventListener("click", () => {
+        document.querySelectorAll("#subPills .pill").forEach((x) => x.classList.remove("active"));
+        p.classList.add("active");
+        activeSub = p.dataset.sub;
+        renderAcademic();
+      });
+    });
+
+    document.getElementById("addDriveBtn").addEventListener("click", () => {
+      const title = document.getElementById("customLinkTitle").value.trim();
+      const url = document.getElementById("customLinkUrl").value.trim() || "#";
+      if (!title) {
+        showToast("শিরোনাম লিখুন");
+        return;
+      }
+      let extra = [];
+      try { extra = JSON.parse(localStorage.getItem(DRIVE_KEY) || "[]"); } catch {}
+      extra.unshift({ title, subject: "Physics", kind: "Drive Link", url });
+      localStorage.setItem(DRIVE_KEY, JSON.stringify(extra));
+      document.getElementById("customLinkTitle").value = "";
+      document.getElementById("customLinkUrl").value = "";
+      renderAcademic();
+      showToast("ড্রাইভ রিসোর্স যুক্ত হয়েছে");
+    });
+
+    renderAcademic();
+  </script>
 </body>
 </html>
