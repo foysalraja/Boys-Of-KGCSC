@@ -1,63 +1,316 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tools - Boys of KGCSC</title>
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Science & Student Tools — Boys KGCSC (Science)</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <header>
-        <div class="logo"><img src="logo.jpg"><h1>Boys of KGCSC</h1></div>
-        <div class="menu-btn" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
-    </header>
-    <nav id="sidebar" class="sidebar">
-        <a href="javascript:void(0)" class="closebtn" onclick="toggleMenu()">&times;</a>
-        <a href="index.html"><i class="fas fa-home"></i> হোম</a>
-        <a href="tools.html" class="active"><i class="fas fa-tools"></i> সাইন্স টুলস</a>
-    </nav>
-    <div id="overlay" class="overlay" onclick="toggleMenu()"></div>
-
-    <div class="container">
-        <h2 class="section-title">⚙️ সাইন্স টুলস</h2>
-        
-        <div class="tool-box">
-            <h3>🧮 ক্যালকুলেটর</h3>
-            <input type="text" id="calcInput" placeholder="যেমন: 5 + 5 * 2">
-            <button onclick="calculate()">হিসাব করুন</button>
-            <div class="result" id="calcResult"></div>
-        </div>
-
-        <div class="tool-box">
-            <h3>📏 ইউনিট কনভার্টার</h3>
-            <input type="number" id="unitInput" placeholder="মিটার লিখুন">
-            <button onclick="convertUnit()">ফুটে দেখুন</button>
-            <div class="result" id="unitResult"></div>
-        </div>
-
-        <div class="tool-box">
-            <h3>❤️ BMI ক্যালকুলেটর</h3>
-            <input type="number" id="weight" placeholder="ওজন (কেজি)">
-            <input type="number" id="height" placeholder="উচ্চতা (মিটার)">
-            <button onclick="calcBMI()">BMI বের করুন</button>
-            <div class="result" id="bmiResult"></div>
-        </div>
-
-        <div class="tool-box">
-            <h3>🔑 পাসওয়ার্ড জেনারেটর</h3>
-            <button onclick="generatePassword()">তৈরি করুন</button>
-            <div class="result" id="passResult" style="word-break: break-all;"></div>
-        </div>
-
-        <div class="tool-box">
-            <h3>🎂 বয়স ক্যালকুলেটর</h3>
-            <input type="date" id="dobInput">
-            <button onclick="calculateAge()">বয়স দেখুন</button>
-            <div class="result" id="ageResult"></div>
-        </div>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <img src="logo.jpg" alt="Boys KGCSC Logo" />
+        <span>Boys KGCSC (Science)</span>
+      </a>
+      <button id="menuToggle" class="menu-toggle" aria-label="Menu">☰</button>
+      <div id="navLinks" class="nav-links">
+        <a href="index.html">হোম</a>
+        <a href="academic.html">একাডেমিক হাব</a>
+        <a href="tools.html">সায়েন্স ও স্টুডেন্ট টুলস</a>
+        <a href="games.html">ব্রেইন গেম ও কুইজ</a>
+        <a href="community.html">কমিউনিটি</a>
+      </div>
     </div>
-    <footer><p>Boys of KGCSC (Science)</p><span class="dev-name">Developed by Foysal Raja</span></footer>
-    <script src="script.js"></script>
+  </nav>
+
+  <main class="container">
+    <div class="section-header">
+      <div>
+        <span class="badge">🧪 Science & Student Tools</span>
+        <h1>সব ক্যালকুলেটর, কনভার্টার ও সিকিউরিটি টুলস</h1>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <!-- 1. HSC GPA Calculator with 4th Subject -->
+      <div class="card">
+        <span class="tag">HSC Board Rule</span>
+        <h3>🎓 HSC GPA ক্যালকুলেটর (4th Subject সহ)</h3>
+        <p>৬টি মূল বিষয়ের GPA (0–5) এবং চতুর্থ বিষয়ের GPA দাও (চতুর্থ বিষয়ে ২-এর বেশি যা থাকবে তা বোনাস হিসেবে যুক্ত হবে)।</p>
+        <div class="grid-2" style="gap:0.5rem; margin-bottom:0.25rem;">
+          <input id="g1" type="number" step="0.01" min="0" max="5" class="input" placeholder="Subject 1 GPA (0-5)" />
+          <input id="g2" type="number" step="0.01" min="0" max="5" class="input" placeholder="Subject 2 GPA (0-5)" />
+          <input id="g3" type="number" step="0.01" min="0" max="5" class="input" placeholder="Subject 3 GPA (0-5)" />
+          <input id="g4" type="number" step="0.01" min="0" max="5" class="input" placeholder="Subject 4 GPA (0-5)" />
+          <input id="g5" type="number" step="0.01" min="0" max="5" class="input" placeholder="Subject 5 GPA (0-5)" />
+          <input id="g6" type="number" step="0.01" min="0" max="5" class="input" placeholder="Subject 6 GPA (0-5)" />
+        </div>
+        <input id="g4th" type="number" step="0.01" min="0" max="5" class="input" placeholder="4th Subject GPA (0-5)" />
+        <button id="calcGpaBtn" class="btn btn-primary">GPA হিসাব করো</button>
+        <div id="gpaOutput" class="result-box">মান বসিয়ে GPA হিসাব করো</div>
+      </div>
+
+      <!-- 2. Target Marks Calculator -->
+      <div class="card">
+        <span class="tag">Marks & Target</span>
+        <h3>🎯 অ্যাভারেজ ও টার্গেট মার্কস ক্যালকুলেটর</h3>
+        <p>বর্তমান গড় নম্বর বা মোট নম্বর থেকে কাঙ্ক্ষিত গড় পেতে পরবর্তী পরীক্ষায় কত নম্বর লাগবে তা দেখো।</p>
+        <div class="grid-2" style="gap:0.5rem; margin-bottom:0.25rem;">
+          <input id="doneExams" type="number" min="1" class="input" value="3" placeholder="সম্পন্ন পরীক্ষার সংখ্যা" />
+          <input id="currentAvg" type="number" step="any" class="input" placeholder="বর্তমান গড় নম্বর (যেমন: 76)" />
+          <input id="totalPlanned" type="number" min="2" class="input" value="4" placeholder="মোট পরীক্ষার সংখ্যা" />
+          <input id="desiredAvg" type="number" step="any" class="input" placeholder="টার্গেট গড় (যেমন: 80)" />
+        </div>
+        <button id="calcTargetBtn" class="btn btn-primary">টার্গেট হিসাব করো</button>
+        <div id="targetOutput" class="result-box">পরীক্ষার তথ্য দিয়ে হিসাব করো</div>
+      </div>
+
+      <!-- 3. Scientific Unit Converter -->
+      <div class="card">
+        <span class="tag">Scientific Units</span>
+        <h3>📏 সায়েন্টিফিক ইউনিট কনভার্টার</h3>
+        <p>দৈর্ঘ্য, ভর, তাপমাত্রা ($^\circ\text{C} \leftrightarrow \text{K} \leftrightarrow ^\circ\text{F}$), চাপ ($\text{atm} \leftrightarrow \text{Pa}$) ও শক্তি ($\text{J} \leftrightarrow \text{cal}$)।</p>
+        <div class="grid-2" style="gap:0.5rem; margin-bottom:0.25rem;">
+          <input id="sciVal" type="number" step="any" class="input" value="1" />
+          <select id="sciMode" class="select">
+            <option value="c_k">°C → Kelvin (K)</option>
+            <option value="k_c">Kelvin (K) → °C</option>
+            <option value="c_f">°C → °F</option>
+            <option value="f_c">°F → °C</option>
+            <option value="atm_pa">atm → Pascal (Pa)</option>
+            <option value="pa_atm">Pascal (Pa) → atm</option>
+            <option value="j_cal">Joule (J) → Calorie (cal)</option>
+            <option value="cal_j">Calorie (cal) → Joule (J)</option>
+            <option value="km_m">km → m</option>
+            <option value="kg_g">kg → g</option>
+          </select>
+        </div>
+        <div id="sciOutput" class="result-box">1 °C = 274.15 K</div>
+      </div>
+
+      <!-- 4. Molar Mass Calculator -->
+      <div class="card">
+        <span class="tag">Chemistry</span>
+        <h3>⚗️ মোলার ভর (Molar Mass) ক্যালকুলেটর</h3>
+        <p>যেমন: $\text{H}_2\text{SO}_4$, $\text{NaOH}$, $\text{CaCO}_3$, $\text{C}_6\text{H}_{12}\text{O}_6$ বা ব্র্যাকেটসহ সংকেত।</p>
+        <div class="toolbar" style="margin-bottom:0.3rem;">
+          <input id="molInput" type="text" class="input" value="C6H12O6" />
+          <button id="molBtn" class="btn btn-primary">হিসাব করো</button>
+        </div>
+        <div id="molOutput" class="result-box">ফলাফল এখানে দেখাবে</div>
+      </div>
+
+      <!-- 5. Quadratic Equation Solver -->
+      <div class="card">
+        <span class="tag">Higher Math</span>
+        <h3>📐 দ্বিঘাত সমীকরণ সমাধানকারী ($ax^2 + bx + c = 0$)</h3>
+        <p>$a$, $b$, $c$ এর মান বসিয়ে নিশ্চায়ক ($D = b^2 - 4ac$) ও মূলদ্বয় নির্ণয় করো।</p>
+        <div class="grid-3" style="gap:0.5rem; margin-bottom:0.25rem;">
+          <input id="quadA" type="number" step="any" class="input" value="1" placeholder="a" />
+          <input id="quadB" type="number" step="any" class="input" value="-5" placeholder="b" />
+          <input id="quadC" type="number" step="any" class="input" value="6" placeholder="c" />
+        </div>
+        <button id="quadBtn" class="btn btn-primary">মূল নির্ণয় করো</button>
+        <div id="quadOutput" class="result-box">ফলাফল এখানে দেখাবে</div>
+      </div>
+
+      <!-- 6. Password Generator & Strength Checker -->
+      <div class="card">
+        <span class="tag">Cyber Security</span>
+        <h3>🔐 পাসওয়ার্ড জেনারেটর ও স্ট্রেংথ চেকার</h3>
+        <div class="toolbar" style="margin-bottom:0.35rem;">
+          <select id="pwLen" class="select" style="max-width:130px;">
+            <option value="10">10 অক্ষর</option>
+            <option value="12" selected>12 অক্ষর</option>
+            <option value="16">16 অক্ষর</option>
+          </select>
+          <button id="pwGenBtn" class="btn btn-primary">তৈরি করো</button>
+          <button id="pwCopyBtn" class="btn btn-ghost">কপি</button>
+        </div>
+        <div id="pwGenOut" class="result-box" style="margin-bottom:0.35rem;">নতুন পাসওয়ার্ড এখানে আসবে</div>
+        <input id="pwCheckIn" type="text" class="input" placeholder="পাসওয়ার্ড লিখে শক্তি যাচাই করো..." />
+        <div id="pwCheckOut" class="result-box">শক্তি যাচাইয়ের ফলাফল</div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    Boys KGCSC (Science) Student & Science Tools
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // 1. HSC GPA with 4th subject
+    document.getElementById("calcGpaBtn").addEventListener("click", () => {
+      const ids = ["g1", "g2", "g3", "g4", "g5", "g6"];
+      const vals = ids.map((id) => parseFloat(document.getElementById(id).value));
+      const fourthRaw = parseFloat(document.getElementById("g4th").value);
+      const out = document.getElementById("gpaOutput");
+
+      if (vals.some((v) => Number.isNaN(v) || v < 0 || v > 5)) {
+        out.innerHTML = `<span class="status-bad">৬টি মূল বিষয়ের GPA (0 থেকে 5-এর মধ্যে) সঠিকভাবে দিন।</span>`;
+        return;
+      }
+      if (vals.some((v) => v === 0)) {
+        out.innerHTML = `<span class="status-bad">এক বা একাধিক মূল বিষয়ে গ্রেড 0.00 (F) থাকায় মোট GPA 0.00।</span>`;
+        return;
+      }
+      const bonus = !Number.isNaN(fourthRaw) && fourthRaw > 2 ? Math.min(3, fourthRaw - 2) : 0;
+      const sum = vals.reduce((a, b) => a + b, 0) + bonus;
+      const gpa = Math.min(5, sum / 6);
+      out.innerHTML = `<strong>মোট GPA: ${gpa.toFixed(2)}</strong> • বোনাস পয়েন্ট: +${bonus.toFixed(2)}`;
+    });
+
+    // 2. Target Marks
+    document.getElementById("calcTargetBtn").addEventListener("click", () => {
+      const done = parseFloat(document.getElementById("doneExams").value);
+      const curAvg = parseFloat(document.getElementById("currentAvg").value);
+      const total = parseFloat(document.getElementById("totalPlanned").value);
+      const wantAvg = parseFloat(document.getElementById("desiredAvg").value);
+      const out = document.getElementById("targetOutput");
+
+      if ([done, curAvg, total, wantAvg].some(Number.isNaN) || total <= done || done <= 0) {
+        out.innerHTML = `<span class="status-bad">সঠিক মান দিন (মোট পরীক্ষা সম্পন্ন পরীক্ষার চেয়ে বেশি হতে হবে)।</span>`;
+        return;
+      }
+      const neededTotal = wantAvg * total - curAvg * done;
+      const remExams = total - done;
+      const neededEach = neededTotal / remExams;
+      out.innerHTML = `বাকি ${remExams}টি পরীক্ষায় মোট <strong>${neededTotal.toFixed(1)}</strong> নম্বর লাগবে (গড়ে প্রতি পরীক্ষায় <strong>${neededEach.toFixed(1)}</strong>)।`;
+    });
+
+    // 3. Scientific Unit Converter
+    function runSciConv() {
+      const v = parseFloat(document.getElementById("sciVal").value);
+      const mode = document.getElementById("sciMode").value;
+      const out = document.getElementById("sciOutput");
+      if (Number.isNaN(v)) {
+        out.textContent = "সঠিক সংখ্যা দিন।";
+        return;
+      }
+      const table = {
+        c_k: `${v} °C = ${(v + 273.15).toFixed(2)} K`,
+        k_c: `${v} K = ${(v - 273.15).toFixed(2)} °C`,
+        c_f: `${v} °C = ${((v * 9) / 5 + 32).toFixed(2)} °F`,
+        f_c: `${v} °F = ${(((v - 32) * 5) / 9).toFixed(2)} °C`,
+        atm_pa: `${v} atm = ${(v * 101325).toFixed(2)} Pa`,
+        pa_atm: `${v} Pa = ${(v / 101325).toExponential(4)} atm`,
+        j_cal: `${v} J = ${(v / 4.184).toFixed(4)} cal`,
+        cal_j: `${v} cal = ${(v * 4.184).toFixed(4)} J`,
+        km_m: `${v} km = ${(v * 1000).toLocaleString()} m`,
+        kg_g: `${v} kg = ${(v * 1000).toLocaleString()} g`
+      };
+      out.textContent = table[mode];
+    }
+    document.getElementById("sciVal").addEventListener("input", runSciConv);
+    document.getElementById("sciMode").addEventListener("change", runSciConv);
+    runSciConv();
+
+    // 4. Molar Mass
+    const weights = {
+      H: 1.008, He: 4.0026, Li: 6.94, Be: 9.0122, B: 10.81, C: 12.011,
+      N: 14.007, O: 15.999, F: 18.998, Ne: 20.18, Na: 22.99, Mg: 24.305,
+      Al: 26.982, Si: 28.085, P: 30.974, S: 32.06, Cl: 35.45, K: 39.098,
+      Ca: 40.078, Fe: 55.845, Cu: 63.546, Zn: 65.38, Ag: 107.87, I: 126.9
+    };
+
+    function calcMol() {
+      let expr = document.getElementById("molInput").value.replace(/\s+/g, "");
+      const out = document.getElementById("molOutput");
+      if (!expr) return;
+
+      function parsePart(s) {
+        const map = {};
+        const re = /([A-Z][a-z]*)(\d*)/g;
+        let m;
+        while ((m = re.exec(s)) !== null) {
+          const el = m[1];
+          const cnt = m[2] ? parseInt(m[2], 10) : 1;
+          if (!weights[el]) return { error: `অজানা মৌল: ${el}` };
+          map[el] = (map[el] || 0) + cnt;
+        }
+        return { map };
+      }
+
+      const pRe = /\(([^()]+)\)(\d*)/g;
+      let pm;
+      while ((pm = pRe.exec(expr)) !== null) {
+        const inner = parsePart(pm[1]);
+        if (inner.error) { out.innerHTML = `<span class="status-bad">${inner.error}</span>`; return; }
+        const mult = pm[2] ? parseInt(pm[2], 10) : 1;
+        let rep = "";
+        for (const [k, v] of Object.entries(inner.map)) rep += `${k}${v * mult}`;
+        expr = expr.replace(pm[0], rep);
+      }
+
+      const res = parsePart(expr);
+      if (res.error) { out.innerHTML = `<span class="status-bad">${res.error}</span>`; return; }
+      let total = 0;
+      for (const [k, v] of Object.entries(res.map)) total += weights[k] * v;
+      out.innerHTML = `<strong>Molar Mass: ${total.toFixed(3)} g/mol</strong>`;
+    }
+    document.getElementById("molBtn").addEventListener("click", calcMol);
+    calcMol();
+
+    // 5. Quadratic Equation
+    function calcQuad() {
+      const a = parseFloat(document.getElementById("quadA").value);
+      const b = parseFloat(document.getElementById("quadB").value);
+      const c = parseFloat(document.getElementById("quadC").value);
+      const out = document.getElementById("quadOutput");
+      if (Number.isNaN(a) || Number.isNaN(b) || Number.isNaN(c) || a === 0) {
+        out.innerHTML = `<span class="status-bad">a ≠ 0 হতে হবে এবং a, b, c এর সঠিক মান দিন।</span>`;
+        return;
+      }
+      const d = b * b - 4 * a * c;
+      if (d > 0) {
+        const x1 = (-b + Math.sqrt(d)) / (2 * a);
+        const x2 = (-b - Math.sqrt(d)) / (2 * a);
+        out.innerHTML = `নিশ্চায়ক $D = ${d.toFixed(2)}$ (> 0, বাস্তব ও অসমান মূল):<br><strong>$x_1 = ${x1.toFixed(4)}$, $x_2 = ${x2.toFixed(4)}$</strong>`;
+      } else if (d === 0) {
+        const x = -b / (2 * a);
+        out.innerHTML = `নিশ্চায়ক $D = 0$ (বাস্তব ও সমান মূল):<br><strong>$x_1 = x_2 = ${x.toFixed(4)}$</strong>`;
+      } else {
+        const real = (-b / (2 * a)).toFixed(4);
+        const imag = (Math.sqrt(-d) / (2 * a)).toFixed(4);
+        out.innerHTML = `নিশ্চায়ক $D = ${d.toFixed(2)}$ (< 0, জটিল মূল):<br><strong>$x = ${real} \pm ${imag}i$</strong>`;
+      }
+    }
+    document.getElementById("quadBtn").addEventListener("click", calcQuad);
+    calcQuad();
+
+    // 6. Password Generator & Checker
+    let curPw = "";
+    document.getElementById("pwGenBtn").addEventListener("click", () => {
+      const len = parseInt(document.getElementById("pwLen").value, 10);
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*";
+      let pw = "";
+      for (let i = 0; i < len; i++) {
+        pw += chars[Math.floor(Math.random() * chars.length)];
+      }
+      curPw = pw;
+      document.getElementById("pwGenOut").textContent = pw;
+    });
+    document.getElementById("pwCopyBtn").addEventListener("click", () => {
+      if (!curPw) { showToast("আগে পাসওয়ার্ড তৈরি করো"); return; }
+      copyText(curPw, "পাসওয়ার্ড কপি হয়েছে!");
+    });
+    document.getElementById("pwCheckIn").addEventListener("input", (e) => {
+      const val = e.target.value;
+      const box = document.getElementById("pwCheckOut");
+      if (!val) { box.textContent = "শক্তি যাচাইয়ের ফলাফল"; return; }
+      let s = 0;
+      if (val.length >= 8) s++;
+      if (val.length >= 12) s++;
+      if (/[A-Z]/.test(val)) s++;
+      if (/[a-z]/.test(val)) s++;
+      if (/[0-9]/.test(val)) s++;
+      if (/[^A-Za-z0-9]/.test(val)) s++;
+      const lbl = s >= 5 ? `<span class="status-good">Strong</span>` : s >= 3 ? `<span class="status-warn">Medium</span>` : `<span class="status-bad">Weak</span>`;
+      box.innerHTML = `অবস্থা: ${lbl} • স্কোর: ${s}/6`;
+    });
+  </script>
 </body>
-</html>
+    </html>
+              
