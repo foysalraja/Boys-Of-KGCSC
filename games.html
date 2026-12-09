@@ -1,41 +1,237 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Games - Boys of KGCSC</title>
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brain Games & Science Quiz — Boys KGCSC (Science)</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <header>
-        <div class="logo"><img src="logo.jpg"><h1>Boys of KGCSC</h1></div>
-        <div class="menu-btn" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
-    </header>
-    <nav id="sidebar" class="sidebar">
-        <a href="javascript:void(0)" class="closebtn" onclick="toggleMenu()">&times;</a>
-        <a href="index.html"><i class="fas fa-home"></i> হোম</a>
-        <a href="games.html" class="active"><i class="fas fa-gamepad"></i> গেমস জোন</a>
-        <a href="https://chat.whatsapp.com/ExPsQBleS1I7YBLDA3XM1g" target="_blank" style="color: #25D366;"><i class="fab fa-whatsapp"></i> WhatsApp</a>
-    </nav>
-    <div id="overlay" class="overlay" onclick="toggleMenu()"></div>
-
-    <div class="container">
-        <h2 class="section-title">🎮 মেইন কুইজ</h2>
-        <div class="tool-box">
-            <h3 id="questionText" style="color:white;"></h3>
-            <div id="optionsContainer" class="options-grid"></div>
-        </div>
-
-        <h2 class="section-title" style="margin-top:30px;">🕹️ অন্যান্য গেমস (শীঘ্রই আসছে)</h2>
-        <div class="grid">
-            <div class="card c-blue"><i class="fas fa-puzzle-piece"></i><h4>পাজল</h4></div>
-            <div class="card c-green"><i class="fas fa-atom"></i><h4>পিরিয়ডিক</h4></div>
-            <div class="card c-yellow"><i class="fas fa-font"></i><h4>হ্যাংম্যান</h4></div>
-            <div class="card c-red"><i class="fas fa-code"></i><h4>সাইফার</h4></div>
-        </div>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <img src="logo.jpg" alt="Boys KGCSC Logo" />
+        <span>Boys KGCSC (Science)</span>
+      </a>
+      <button id="menuToggle" class="menu-toggle" aria-label="Menu">☰</button>
+      <div id="navLinks" class="nav-links">
+        <a href="index.html">হোম</a>
+        <a href="academic.html">একাডেমিক হাব</a>
+        <a href="tools.html">সায়েন্স ও স্টুডেন্ট টুলস</a>
+        <a href="games.html">ব্রেইন গেম ও কুইজ</a>
+        <a href="community.html">কমিউনিটি</a>
+      </div>
     </div>
-    <footer><p>Boys of KGCSC (Science)</p><span class="dev-name">Developed by Foysal Raja</span></footer>
-    <script src="script.js"></script>
+  </nav>
+
+  <main class="container">
+    <div class="section-header">
+      <div>
+        <span class="badge">🎮 Brain Games & Quiz</span>
+        <h1>HSC Science কুইজ, ৩০ সেকেন্ড ম্যাথ স্পিড ও মেমোরি গেম</h1>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <!-- 1. HSC Science Quiz with Explanation -->
+      <div class="card">
+        <span class="tag">Physics • Chemistry • Math • Biology • ICT</span>
+        <h3>🧠 HSC Science কুইজ চ্যালেঞ্জ</h3>
+        <div id="qText" style="font-weight:600;"></div>
+        <div id="qOpts" style="display:flex; flex-direction:column; gap:0.45rem;"></div>
+        <div id="qExplain" class="result-box">উত্তর দিলে ব্যাখ্যা দেখাবে</div>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+          <span id="qScore" style="color:var(--text-muted); font-size:0.9rem;">স্কোর: 0 | সেরা: 0</span>
+          <button id="qNextBtn" class="btn btn-primary">পরবর্তী প্রশ্ন →</button>
+        </div>
+      </div>
+
+      <!-- 2. 30s Math Speed Challenge -->
+      <div class="card">
+        <span class="tag">30 Seconds</span>
+        <h3>⚡ ম্যাথ স্পিড চ্যালেঞ্জ (৩০ সেকেন্ড)</h3>
+        <p>৩০ সেকেন্ডে যত বেশি সঠিক হিসাব করতে পারো করো!</p>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+          <span id="spdTime" class="tag">সময়: 30s</span>
+          <span id="spdScore" class="tag">স্কোর: 0</span>
+        </div>
+        <div id="spdProblem" class="result-box" style="font-size:1.15rem; font-weight:700; text-align:center;">শুরু করতে নিচের বাটনে চাপো</div>
+        <div class="toolbar" style="margin-bottom:0;">
+          <input id="spdAns" type="number" class="input" placeholder="উত্তর লেখো..." />
+          <button id="spdStartBtn" class="btn btn-primary">শুরু করো</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Memory Match Game -->
+    <section class="card">
+      <span class="tag">Brain Refresh</span>
+      <h3>🃏 মেমোরি ও লজিক পেয়ার গেম</h3>
+      <p>একই সিম্বলের জোড়া খুঁজে বের করো।</p>
+      <div id="memoryGrid" class="memory-grid"></div>
+      <div style="text-align:center; margin-top:0.5rem;">
+        <button id="resetMemBtn" class="btn btn-ghost">নতুন বোর্ড</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Boys KGCSC (Science) Brain Games & Quiz
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // 1. Quiz with explanation
+    const bank = [
+      {
+        q: "[Physics] মুক্তভাবে পড়ন্ত বস্তুর ক্ষেত্রে $t$ সময়ে অতিক্রান্ত দূরত্ব কোন সূত্রের সাথে সামঞ্জস্যপূর্ণ?",
+        opts: ["$h = \\frac{1}{2}gt^2$", "$h = gt$", "$h = v_0t$", "$h = 2gt^2$"],
+        ans: 0,
+        exp: "আদিবেগ শূন্য হলে $s = ut + \\frac{1}{2}gt^2$ থেকে $h = \\frac{1}{2}gt^2$ হয়।"
+      },
+      {
+        q: "[Chemistry] প্রমাণ অবস্থায় (STP) ১ মোল আদর্শ গ্যাসের আয়তন কত?",
+        opts: ["22.4 L", "18.0 L", "24.0 L", "11.2 L"],
+        ans: 0,
+        exp: "STP ($0^\\circ\\text{C}$ ও $1\\text{ atm}$)-এ ১ মোল গ্যাসের আয়তন প্রায় 22.4 লিটার।"
+      },
+      {
+        q: "[Higher Math] $x^2 - 5x + 6 = 0$ সমীকরণের মূলদ্বয় কী কী?",
+        opts: ["2 ও 3", "-2 ও -3", "1 ও 6", "-1 ও -6"],
+        ans: 0,
+        exp: "$(x-2)(x-3) = 0$ হলে মূলদ্বয় 2 এবং 3।"
+      },
+      {
+        q: "[ICT] বাইনারি $(1011)_2$ এর ডেসিমেল মান কত?",
+        opts: ["11", "9", "13", "7"],
+        ans: 0,
+        exp: "$1\\times 8 + 0\\times 4 + 1\\times 2 + 1\\times 1 = 11$।"
+      }
+    ];
+
+    let idx = 0, score = 0, locked = false;
+    function renderQuiz() {
+      const item = bank[idx % bank.length];
+      locked = false;
+      document.getElementById("qText").innerHTML = `${idx + 1}. ${item.q}`;
+      document.getElementById("qExplain").textContent = "উত্তর দিলে ব্যাখ্যা দেখাবে";
+      const box = document.getElementById("qOpts");
+      box.innerHTML = "";
+      item.opts.forEach((op, i) => {
+        const b = document.createElement("button");
+        b.className = "btn btn-ghost";
+        b.style.justifyContent = "flex-start";
+        b.innerHTML = op;
+        b.onclick = () => {
+          if (locked) return;
+          locked = true;
+          const ex = document.getElementById("qExplain");
+          if (i === item.ans) {
+            score += 10;
+            ex.innerHTML = `<span class="status-good">সঠিক!</span> ${item.exp}`;
+          } else {
+            ex.innerHTML = `<span class="status-bad">ভুল!</span> ${item.exp}`;
+          }
+          const best = updateBestScore("hsc_quiz", score);
+          document.getElementById("qScore").textContent = `স্কোর: ${score} | সেরা: ${best}`;
+        };
+        box.appendChild(b);
+      });
+      document.getElementById("qScore").textContent = `স্কোর: ${score} | সেরা: ${getBestScore("hsc_quiz")}`;
+    }
+    document.getElementById("qNextBtn").addEventListener("click", () => { idx++; renderQuiz(); });
+    renderQuiz();
+
+    // 2. 30s Math Speed
+    let spdTimer = null, spdLeft = 30, spdPts = 0, curAns = 0;
+    function newMathQ() {
+      const a = Math.floor(Math.random() * 18) + 2;
+      const b = Math.floor(Math.random() * 15) + 2;
+      if (Math.random() > 0.45) {
+        curAns = a + b;
+        document.getElementById("spdProblem").textContent = `${a} + ${b} = ?`;
+      } else {
+        curAns = a * b;
+        document.getElementById("spdProblem").textContent = `${a} × ${b} = ?`;
+      }
+    }
+    document.getElementById("spdStartBtn").addEventListener("click", () => {
+      clearInterval(spdTimer);
+      spdLeft = 30; spdPts = 0;
+      document.getElementById("spdTime").textContent = `সময়: 30s`;
+      document.getElementById("spdScore").textContent = `স্কোর: 0`;
+      document.getElementById("spdAns").value = "";
+      document.getElementById("spdAns").focus();
+      newMathQ();
+      spdTimer = setInterval(() => {
+        spdLeft--;
+        document.getElementById("spdTime").textContent = `সময়: ${spdLeft}s`;
+        if (spdLeft <= 0) {
+          clearInterval(spdTimer);
+          const best = updateBestScore("math_speed", spdPts);
+          document.getElementById("spdProblem").textContent = `শেষ! স্কোর: ${spdPts} (সেরা: ${best})`;
+        }
+      }, 1000);
+    });
+    document.getElementById("spdAns").addEventListener("input", (e) => {
+      if (spdLeft <= 0) return;
+      if (parseInt(e.target.value, 10) === curAns) {
+        spdPts++;
+        document.getElementById("spdScore").textContent = `স্কোর: ${spdPts}`;
+        e.target.value = "";
+        newMathQ();
+      }
+    });
+
+    // 3. Memory Match
+    const symbols = ["⚛️", "🧬", "📐", "💻", "🔭", "🧪", "⚡", "🧮"];
+    let firstCard = null, lockBoard = false, matchedCount = 0;
+
+    function buildMemory() {
+      const grid = document.getElementById("memoryGrid");
+      const deck = [...symbols, ...symbols].sort(() => Math.random() - 0.5);
+      firstCard = null; lockBoard = false; matchedCount = 0;
+      grid.innerHTML = "";
+      deck.forEach((sym) => {
+        const btn = document.createElement("button");
+        btn.className = "mem-card";
+        btn.dataset.sym = sym;
+        btn.textContent = "?";
+        btn.onclick = () => {
+          if (lockBoard || btn.classList.contains("revealed") || btn.classList.contains("matched")) return;
+          btn.classList.add("revealed");
+          btn.textContent = sym;
+          if (!firstCard) {
+            firstCard = btn;
+            return;
+          }
+          if (firstCard.dataset.sym === btn.dataset.sym) {
+            firstCard.classList.add("matched");
+            btn.classList.add("matched");
+            matchedCount += 2;
+            firstCard = null;
+            if (matchedCount === deck.length) {
+              showToast("সব জোড়া মিলে গেছে! দারুণ!");
+            }
+          } else {
+            lockBoard = true;
+            const prev = firstCard;
+            firstCard = null;
+            setTimeout(() => {
+              prev.classList.remove("revealed");
+              prev.textContent = "?";
+              btn.classList.remove("revealed");
+              btn.textContent = "?";
+              lockBoard = false;
+            }, 650);
+          }
+        };
+        grid.appendChild(btn);
+      });
+    }
+    document.getElementById("resetMemBtn").addEventListener("click", buildMemory);
+    buildMemory();
+  </script>
 </body>
             </html>
+    
