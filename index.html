@@ -1,54 +1,221 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Boys of KGCSC</title>
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boys KGCSC (Science) — Official Web Hub</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <header>
-        <div class="logo"><img src="logo.jpg"><h1>Boys of KGCSC</h1></div>
-        <div class="menu-btn" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
-    </header>
-    <nav id="sidebar" class="sidebar">
-        <a href="javascript:void(0)" class="closebtn" onclick="toggleMenu()">&times;</a>
-        <a href="index.html" class="active"><i class="fas fa-home"></i> হোম</a>
-        <a href="academic.html"><i class="fas fa-book"></i> একাডেমিক</a>
-        <a href="games.html"><i class="fas fa-gamepad"></i> গেমস জোন</a>
-        <a href="tools.html"><i class="fas fa-tools"></i> সাইন্স টুলস</a>
-        <a href="community.html"><i class="fas fa-users"></i> কমিউনিটি</a>
-        <a href="https://chat.whatsapp.com/ExPsQBleS1I7YBLDA3XM1g" target="_blank" style="color: #25D366;"><i class="fab fa-whatsapp"></i> WhatsApp</a>
-    </nav>
-    <div id="overlay" class="overlay" onclick="toggleMenu()"></div>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <img src="logo.jpg" alt="Boys KGCSC Logo" />
+        <span>Boys KGCSC (Science)</span>
+      </a>
+      <button id="menuToggle" class="menu-toggle" aria-label="Menu">☰</button>
+      <div id="navLinks" class="nav-links">
+        <a href="index.html">হোম</a>
+        <a href="academic.html">একাডেমিক হাব</a>
+        <a href="tools.html">সায়েন্স ও স্টুডেন্ট টুলস</a>
+        <a href="games.html">ব্রেইন গেম ও কুইজ</a>
+        <a href="community.html">কমিউনিটি</a>
+      </div>
+    </div>
+  </nav>
 
+  <main class="container">
     <section class="hero">
-    <img src="logo.jpg" class="hero-logo">
-    <h2>Welcome to Boys of KGCSC</h2>
-    <p>"Change your approach, not your dreams."</p>
-    
-    <!-- ⏰ এখানে লাইভ ঘড়ি বসানো হলো -->
-    <div id="liveClock" style="margin: 15px auto; padding: 10px 20px; background: #1e293b; border-radius: 30px; display: inline-block; font-size: 18px; font-weight: bold; border: 1px solid #10b981; color: #fff; box-shadow: 0 4px 10px rgba(16,185,129,0.2);">
-        <!-- জাভাস্ক্রিপ্ট এখানে ঘড়ি লোড করবে -->
-    </div>
+      <span class="badge">🔬 Boys KGCSC (Science) • Official Web Hub</span>
+      <h1>পড়াশোনা, সায়েন্স টুলস, কুইজ ও কমিউনিটি — সব এক জায়গায়</h1>
+      <p>
+        পরের দিনের ক্লাস টেস্ট (CT), প্র্যাকটিক্যাল জমা, পরীক্ষার কাউন্টডাউন, ফর্মুলা শিট, ক্যালকুলেটর, ব্লাড ডোনার ডিরেক্টরি ও কুইজ চ্যালেঞ্জ—সবকিছু গুছিয়ে রাখা হয়েছে এখানে।
+      </p>
+      <div class="quote-box">
+        "If you wish to achieve something, change your approach, not your dreams." 💪🔥
+      </div>
+      <div class="btn-row">
+        <a href="academic.html" class="btn btn-primary">📚 একাডেমিক হাব</a>
+        <a href="tools.html" class="btn btn-ghost">🧪 ক্যালকুলেটর ও টুলস</a>
+        <a href="games.html" class="btn btn-ghost">🎮 কুইজ ও গেমস</a>
+        <a href="community.html" class="btn / btn-ghost">🩸 ব্লাড ডোনার ও ব্যাচ</a>
+      </div>
+    </section>
 
-    <div class="hero-buttons" style="margin-top: 10px;">
-        <a href="games.html" class="btn btn-primary"><i class="fas fa-play"></i> খেলুন</a>
-        <a href="https://chat.whatsapp.com/ExPsQBleS1I7YBLDA3XM1g" target="_blank" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp</a>
-    </div>
-        </section>
+    <!-- কুইক অ্যাক্সেস ড্যাশবোর্ড -->
+    <section class="section-header">
+      <h2>⚡ কুইক অ্যাক্সেস ড্যাশবোর্ড</h2>
+      <p>এক ক্লিকে প্রয়োজনীয় সেকশনে যাও</p>
+    </section>
+    <section class="grid-4">
+      <a href="academic.html#routine-section" class="card">
+        <span class="tag">Schedule</span>
+        <h3>🗓️ ক্লাস ও CT রুটিন</h3>
+        <p>পরের দিনের ক্লাস টেস্ট, ল্যাব ও রুটিন নোট দেখো।</p>
+      </a>
+      <a href="academic.html#formula-section" class="card">
+        <span class="tag">Formulas</span>
+        <h3>📐 সূত্র ভান্ডার</h3>
+        <p>ফিজিক্স, ম্যাথ, কেমিস্ট্রি ও ICT-এর শর্টকাট সূত্র।</p>
+      </a>
+      <a href="tools.html" class="card">
+        <span class="tag">Calculators</span>
+        <h3>🧮 GPA ও মোলার ভর</h3>
+        <p>HSC GPA, টার্গেট মার্কস, ইউনিট ও দ্বিঘাত সমীকরণ।</p>
+      </a>
+      <a href="games.html" class="card">
+        <span class="tag">Practice</span>
+        <h3>🧠 সায়েন্স কুইজ ও স্পিড</h3>
+        <p>MCQ কুইজ, ৩০ সেকেন্ড ম্যাথ ও মেমোরি গেম।</p>
+      </a>
+    </section>
 
-    <div class="container">
-        <h3 class="section-title">🔥 এক্সপ্লোর করুন</h3>
-        <div class="grid">
-            <a href="academic.html" class="card c-blue"><i class="fas fa-file-alt"></i><h4>নোটস</h4><p>লেকচার শিট</p></a>
-            <a href="games.html" class="card c-purple"><i class="fas fa-brain"></i><h4>গেমস</h4><p>কুইজ খেলুন</p></a>
-            <a href="tools.html" class="card c-green"><i class="fas fa-calculator"></i><h4>টুলস</h4><p>ক্যালকুলেটর</p></a>
-            <a href="community.html" class="card c-pink"><i class="fas fa-images"></i><h4>গ্যালারি</h4><p>মেমে ও ছবি</p></a>
+    <!-- লাইভ পরীক্ষার কাউন্টডাউন + লাইভ নোটিশ বোর্ড -->
+    <section class="grid-2">
+      <div class="card">
+        <span class="tag">Exam Countdown</span>
+        <h3>⏳ লাইভ পরীক্ষার কাউন্টডাউন</h3>
+        <p id="examTitleDisplay">আসন্ন পরীক্ষা: কলেজ পরীক্ষা / টেস্ট রিভিশন</p>
+        <div class="countdown-grid">
+          <div class="count-box"><div id="cdDays" class="count-num">00</div><div class="count-lbl">দিন</div></div>
+          <div class="count-box"><div id="cdHours" class="count-num">00</div><div class="count-lbl">ঘণ্টা</div></div>
+          <div class="count-box"><div id="cdMins" class="count-num">00</div><div class="count-lbl">মিনিট</div></div>
+          <div class="count-box"><div id="cdSecs" class="count-num">00</div><div class="count-lbl">সেকেন্ড</div></div>
         </div>
-    </div>
-    <footer><p>Boys of KGCSC (Science)</p><span class="dev-name">Developed by Foysal Raja</span></footer>
-    <script src="script.js"></script>
+        <div class="toolbar" style="margin-top:0.75rem; margin-bottom:0;">
+          <input id="examNameInput" type="text" class="input" placeholder="পরীক্ষার নাম (যেমন: Final Exam)" />
+          <input id="examDateInput" type="datetime-local" class="input" />
+          <button id="saveExamBtn" class="btn btn-primary">সেট করো</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="tag">Live Notice Board</span>
+        <h3>📢 ক্লাস টেস্ট (CT), প্র্যাকটিক্যাল ও ছুটির নোটিশ</h3>
+        <div class="toolbar" style="margin-bottom:0.5rem;">
+          <select id="noticeType" class="select" style="max-width:155px;">
+            <option value="CT">📝 Class Test (CT)</option>
+            <option value="Practical">🧪 প্র্যাকটিক্যাল জমা</option>
+            <option value="Holiday">🏖️ ছুটির নোটিশ</option>
+            <option value="General">📌 সাধারণ আপডেট</option>
+          </select>
+          <input id="noticeText" type="text" class="input" placeholder="নোটিশের বিস্তারিত লেখো..." />
+          <button id="addNoticeBtn" class="btn btn-primary">যোগ করো</button>
+        </div>
+        <div id="noticeList" style="display:flex; flex-direction:column; gap:0.55rem;"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Boys KGCSC (Science) Web Hub • HTML5, CSS3 & Vanilla JavaScript
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Exam Countdown
+    const EXAM_KEY = "kgcsc_exam_target_v1";
+    function getDefaultExamTarget() {
+      const d = new Date();
+      d.setDate(d.getDate() + 14);
+      d.setHours(9, 0, 0, 0);
+      return { name: "আসন্ন কলেজ পরীক্ষা", target: d.toISOString() };
+    }
+
+    function loadExamConfig() {
+      try {
+        const raw = localStorage.getItem(EXAM_KEY);
+        if (!raw) return getDefaultExamTarget();
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.target) return parsed;
+      } catch {}
+      return getDefaultExamTarget();
+    }
+
+    let examCfg = loadExamConfig();
+    document.getElementById("examNameInput").value = examCfg.name;
+
+    function tickCountdown() {
+      const now = Date.now();
+      const targetMs = new Date(examCfg.target).getTime();
+      const diff = Math.max(0, targetMs - now);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("examTitleDisplay").textContent = `পরীক্ষা: ${examCfg.name}`;
+      document.getElementById("cdDays").textContent = String(days).padStart(2, "0");
+      document.getElementById("cdHours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("cdMins").textContent = String(mins).padStart(2, "0");
+      document.getElementById("cdSecs").textContent = String(secs).padStart(2, "0");
+    }
+
+    document.getElementById("saveExamBtn").addEventListener("click", () => {
+      const nameVal = document.getElementById("examNameInput").value.trim() || "আসন্ন পরীক্ষা";
+      const dateVal = document.getElementById("examDateInput").value;
+      if (!dateVal) {
+        showToast("তারিখ ও সময় নির্বাচন করো");
+        return;
+      }
+      examCfg = { name: nameVal, target: new Date(dateVal).toISOString() };
+      localStorage.setItem(EXAM_KEY, JSON.stringify(examCfg));
+      tickCountdown();
+      showToast("পরীক্ষার কাউন্টডাউন আপডেট হয়েছে");
+    });
+
+    tickCountdown();
+    setInterval(tickCountdown, 1000);
+
+    // Notice Board
+    const NOTICE_KEY = "kgcsc_notices_v2";
+    const defaultNotices = [
+      { type: "CT", text: "পরের দিনের ক্লাস টেস্ট (CT): ফিজিক্স ভেক্টর ও হায়ার ম্যাথ অন্তরীকরণ অধ্যায়।" },
+      { type: "Practical", text: "কেমিস্ট্রি ও ফিজিক্স প্র্যাকটিক্যাল খাতা কভার পেজ ও অবজারভেশন ছক মিলিয়ে জমা রাখো।" },
+      { type: "Holiday", text: "কলেজের নির্ধারিত ছুটির ক্যালেন্ডার অনুযায়ী ক্লাস আপডেট এখানে পিন করা যাবে।" }
+    ];
+
+    function getNotices() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(NOTICE_KEY) || "null");
+        return Array.isArray(parsed) && parsed.length ? parsed : [...defaultNotices];
+      } catch {
+        return [...defaultNotices];
+      }
+    }
+
+    function renderNotices() {
+      const list = document.getElementById("noticeList");
+      const items = getNotices();
+      list.innerHTML = items.map((n, i) => `
+        <div class="result-box" style="display:flex; justify-content:space-between; align-items:center; gap:0.6rem;">
+          <div><span class="tag" style="margin-right:0.4rem;">${n.type}</span> ${n.text}</div>
+          <button class="btn btn-ghost" style="padding:0.25rem 0.6rem; font-size:0.78rem;" onclick="deleteNotice(${i})">✕</button>
+        </div>
+      `).join("");
+    }
+
+    function deleteNotice(index) {
+      const updated = getNotices().filter((_, idx) => idx !== index);
+      localStorage.setItem(NOTICE_KEY, JSON.stringify(updated));
+      renderNotices();
+      showToast("নোটিশ মুছে ফেলা হয়েছে");
+    }
+
+    document.getElementById("addNoticeBtn").addEventListener("click", () => {
+      const type = document.getElementById("noticeType").value;
+      const text = document.getElementById("noticeText").value.trim();
+      if (!text) return;
+      const updated = [{ type, text }, ...getNotices()];
+      localStorage.setItem(NOTICE_KEY, JSON.stringify(updated));
+      document.getElementById("noticeText").value = "";
+      renderNotices();
+      showToast("নতুন নোটিশ যুক্ত হয়েছে");
+    });
+
+    renderNotices();
+  </script>
 </body>
-</html>
+    </html>
+    
