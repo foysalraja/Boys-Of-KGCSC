@@ -1,48 +1,180 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Community - Boys of KGCSC</title>
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Community & Directory — Boys KGCSC (Science)</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <header>
-        <div class="logo"><img src="logo.jpg"><h1>Boys of KGCSC</h1></div>
-        <div class="menu-btn" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
-    </header>
-    <nav id="sidebar" class="sidebar">
-        <a href="javascript:void(0)" class="closebtn" onclick="toggleMenu()">&times;</a>
-        <a href="index.html"><i class="fas fa-home"></i> হোম</a>
-        <a href="community.html" class="active"><i class="fas fa-users"></i> কমিউনিটি</a>
-    </nav>
-    <div id="overlay" class="overlay" onclick="toggleMenu()"></div>
-
-    <div class="container">
-        <h2 class="section-title">📸 ফটো ও মেমে গ্যালারি</h2>
-        <div class="grid">
-            <div class="card c-blue"><i class="fas fa-image"></i><h4>ল্যাব ফটো</h4></div>
-            <div class="card c-yellow"><i class="fas fa-laugh-beam"></i><h4>সাইন্স মেমে</h4></div>
-            <div class="card c-green"><i class="fas fa-trophy"></i><h4>সাফল্য</h4></div>
-        </div>
-
-        <h2 class="section-title">🎉 ইভেন্ট ও পোল</h2>
-        <div class="tool-box">
-            <h3>সবচেয়ে কঠিন বিষয় কোনটি?</h3>
-            <button onclick="alert('ভোট দেওয়া হয়েছে: পদার্থবিজ্ঞান')" style="margin-bottom:10px;">পদার্থবিজ্ঞান</button>
-            <button onclick="alert('ভোট দেওয়া হয়েছে: রসায়ন')" style="background:#3b82f6; margin-bottom:10px;">রসায়ন</button>
-            <button onclick="alert('ভোট দেওয়া হয়েছে: গণিত')" style="background:#8b5cf6;">গণিত</button>
-        </div>
-
-        <h2 class="section-title">📝 ফিডব্যাক ফর্ম</h2>
-        <div class="form-box">
-            <input type="text" placeholder="আপনার নাম">
-            <textarea rows="3" placeholder="আপনার মতামত লিখুন..."></textarea>
-            <button onclick="alert('ধন্যবাদ! আপনার মতামত পাঠানো হয়েছে।')">পাঠান</button>
-        </div>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <img src="logo.jpg" alt="Boys KGCSC Logo" />
+        <span>Boys KGCSC (Science)</span>
+      </a>
+      <button id="menuToggle" class="menu-toggle" aria-label="Menu">☰</button>
+      <div id="navLinks" class="nav-links">
+        <a href="index.html">হোম</a>
+        <a href="academic.html">একাডেমিক হাব</a>
+        <a href="tools.html">সায়েন্স ও স্টুডেন্ট টুলস</a>
+        <a href="games.html">ব্রেইন গেম ও কুইজ</a>
+        <a href="community.html">কমিউনিটি</a>
+      </div>
     </div>
-    <footer><p>Boys of KGCSC (Science)</p><span class="dev-name">Developed by Foysal Raja</span></footer>
-    <script src="script.js"></script>
+  </nav>
+
+  <main class="container">
+    <div class="section-header">
+      <div>
+        <span class="badge">👥 Community & Batch Directory</span>
+        <h1>ব্লাড ডোনার সার্চ, সদস্য ডিরেক্টরি ও ইভেন্ট গ্যালারি</h1>
+      </div>
+    </div>
+
+    <!-- ব্লাড ডোনার ও মেম্বার ফিল্টার -->
+    <section class="card" style="margin-bottom:2.1rem;">
+      <h3>🩸 ব্লাড ডোনার ও সদস্য ডিরেক্টরি সার্চ</h3>
+      <p>নাম, রোল, সেকশন বা রক্তের গ্রুপ (A+, B+, O+, AB+ ইত্যাদি) ও এলাকা দিয়ে বন্ধু খুঁজে বের করো।</p>
+      <div class="toolbar">
+        <input id="memberSearch" type="text" class="input" placeholder="নাম, রোল বা এলাকা দিয়ে খোঁজো..." />
+        <select id="bloodFilter" class="select" style="max-width:170px;">
+          <option value="ALL">সব ব্লাড গ্রুপ</option>
+          <option value="A+">A+</option>
+          <option value="A-">A-</option>
+          <option value="B+">B+</option>
+          <option value="B-">B-</option>
+          <option value="O+">O+</option>
+          <option value="O-">O-</option>
+          <option value="AB+">AB+</option>
+          <option value="AB-">AB-</option>
+        </select>
+      </div>
+      <div id="memberList" class="grid-3" style="margin-bottom:0;"></div>
+    </section>
+
+    <!-- নতুন সদস্য / ডোনার যুক্ত করার ফর্ম -->
+    <section class="card" style="margin-bottom:2.1rem;">
+      <h3>➕ সদস্য বা ব্লাড ডোনার তথ্য যুক্ত করো</h3>
+      <div class="grid-2" style="gap:0.55rem; margin-bottom:0.25rem;">
+        <input id="mName" type="text" class="input" placeholder="নাম" />
+        <input id="mRoll" type="text" class="input" placeholder="রোল ও সেকশন (যেমন: রোল 12, Sec A)" />
+        <select id="mBlood" class="select">
+          <option value="O+">O+</option>
+          <option value="A+">A+</option>
+          <option value="B+">B+</option>
+          <option value="AB+">AB+</option>
+          <option value="O-">O-</option>
+          <option value="A-">A-</option>
+          <option value="B-">B-</option>
+          <option value="AB-">AB-</option>
+        </select>
+        <input id="mArea" type="text" class="input" placeholder="এলাকা (যেমন: খিলগাঁও / মগবাজার / মেহেরপুর)" />
+      </div>
+      <div>
+        <button id="addMemberBtn" class="btn btn-primary">ডিরেক্টরিতে যুক্ত করো</button>
+      </div>
+    </section>
+
+    <!-- ইভেন্ট ও ট্যুর গ্যালারি -->
+    <section class="section-header">
+      <h2>📸 ইভেন্ট ও ট্যুর গ্যালারি</h2>
+      <p>কলেজ ইভেন্ট, সায়েন্স ফেয়ার, আড্ডা ও ট্যুরের স্মৃতি</p>
+    </section>
+    <section class="gallery-grid">
+      <div class="gallery-item">
+        <div class="gallery-thumb">🔬</div>
+        <div class="gallery-caption">Science Fair & Project Showcase • Boys KGCSC</div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-thumb">🚌</div>
+        <div class="gallery-caption">Batch Tour & Outdoor Hangout Memories</div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-thumb">🎓</div>
+        <div class="gallery-caption">College Gathering & Study Group Moments</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Boys KGCSC (Science) Community & Batch Directory
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    const MEMBER_KEY = "kgcsc_members_v1";
+    const defaultMembers = [
+      { name: "Foysal Raja", roll: "Science • Sec A", blood: "O+", area: "Khilgaon, Dhaka" },
+      { name: "Rafi Ahmed", roll: "Roll 04 • Sec A", blood: "A+", area: "Malibagh, Dhaka" },
+      { name: "Tanvir Hasan", roll: "Roll 11 • Sec B", blood: "B+", area: "Rampura, Dhaka" },
+      { name: "Nabil Mahmud", roll: "Roll 19 • Sec A", blood: "AB+", area: "Mogbazar, Dhaka" }
+    ];
+
+    function getMembers() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(MEMBER_KEY) || "null");
+        return Array.isArray(parsed) && parsed.length ? parsed : [...defaultMembers];
+      } catch {
+        return [...defaultMembers];
+      }
+    }
+
+    function renderMembers() {
+      const q = document.getElementById("memberSearch").value.trim().toLowerCase();
+      const bg = document.getElementById("bloodFilter").value;
+      const box = document.getElementById("memberList");
+
+      const list = getMembers().filter((m) => {
+        const okBg = bg === "ALL" || m.blood === bg;
+        const okQ = !q ||
+          m.name.toLowerCase().includes(q) ||
+          m.roll.toLowerCase().includes(q) ||
+          m.area.toLowerCase().includes(q) ||
+          m.blood.toLowerCase().includes(q);
+        return okBg && okQ;
+      });
+
+      if (!list.length) {
+        box.innerHTML = `<div class="result-box">এই ফিল্টারে কোনো সদস্য পাওয়া যায়নি।</div>`;
+        return;
+      }
+
+      box.innerHTML = list.map((m) => `
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3>${m.name}</h3>
+            <span class="tag blood-tag">${m.blood}</span>
+          </div>
+          <p>${m.roll}</p>
+          <p>📍 ${m.area}</p>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("memberSearch").addEventListener("input", renderMembers);
+    document.getElementById("bloodFilter").addEventListener("change", renderMembers);
+
+    document.getElementById("addMemberBtn").addEventListener("click", () => {
+      const name = document.getElementById("mName").value.trim();
+      const roll = document.getElementById("mRoll").value.trim() || "Science Member";
+      const blood = document.getElementById("mBlood").value;
+      const area = document.getElementById("mArea").value.trim() || "Dhaka";
+      if (!name) {
+        showToast("সদস্যের নাম লিখুন");
+        return;
+      }
+      const updated = [{ name, roll, blood, area }, ...getMembers()];
+      localStorage.setItem(MEMBER_KEY, JSON.stringify(updated));
+      document.getElementById("mName").value = "";
+      document.getElementById("mRoll").value = "";
+      document.getElementById("mArea").value = "";
+      renderMembers();
+      showToast("ডিরেক্টরিতে তথ্য যুক্ত হয়েছে");
+    });
+
+    renderMembers();
+  </script>
 </body>
               </html>
+              
