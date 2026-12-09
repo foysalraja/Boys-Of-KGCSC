@@ -3,23 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Academic Hub — Boys KGCSC (Science)</title>
+  <title>Academic Hub — Boys of KGCSC</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <nav class="navbar">
     <div class="nav-inner">
       <a href="index.html" class="brand">
-        <img src="logo.jpg" alt="Boys KGCSC Logo" />
-        <span>Boys KGCSC (Science)</span>
+        <img src="logo.jpg" alt="Boys of KGCSC Logo" />
+        <span>Boys of KGCSC</span>
       </a>
-      <button id="menuToggle" class="menu-toggle" aria-label="Menu">☰</button>
       <div id="navLinks" class="nav-links">
         <a href="index.html">হোম</a>
-        <a href="academic.html">একাডেমিক হাব</a>
-        <a href="tools.html">সায়েন্স ও স্টুডেন্ট টুলস</a>
-        <a href="games.html">ব্রেইন গেম ও কুইজ</a>
+        <a href="academic.html">একাডেমিক</a>
+        <a href="tools.html">টুলস</a>
+        <a href="games.html">গেমস</a>
         <a href="community.html">কমিউনিটি</a>
+      </div>
+      <div class="nav-right">
+        <div class="clock-pill">🕒 <span id="navClock">--:--:--</span></div>
+        <a href="https://chat.whatsapp.com/ExPsQBleS1I7YBLDA3XM1g?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer" class="nav-wa-btn">
+          💬 <span>WhatsApp</span>
+        </a>
+        <button id="menuToggle" class="menu-toggle" aria-label="Menu">☰</button>
       </div>
     </div>
   </nav>
@@ -28,139 +34,286 @@
     <div class="section-header">
       <div>
         <span class="badge">📚 Academic Hub</span>
-        <h1>নোট, বোর্ড প্রশ্ন, সাজেশন, ফর্মুলা ও ল্যাব গাইড</h1>
+        <h1>একাডেমিক নোট, ফর্মুলা ও প্র্যাকটিক্যাল গাইড</h1>
       </div>
+      <button id="openAddNoteBtn" class="btn btn-primary btn-sm">➕ নতুন নোট / ড্রাইভ লিংক</button>
     </div>
 
-    <!-- সাবজেক্ট ফিল্টারিং ও সার্চ -->
-    <div class="toolbar">
-      <input id="searchRes" type="text" class="input" placeholder="টপিক, বোর্ড প্রশ্ন বা সাজেশন খোঁজো..." />
-      <div id="subPills" class="pill-group">
-        <button class="pill active" data-sub="ALL">সব</button>
-        <button class="pill" data-sub="Physics">Physics</button>
-        <button class="pill" data-sub="Chemistry">Chemistry</button>
-        <button class="pill" data-sub="Higher Math">Higher Math</button>
-        <button class="pill" data-sub="Biology">Biology</button>
-        <button class="pill" data-sub="ICT">ICT</button>
-      </div>
+    <!-- Clean Tab Bar -->
+    <div class="tab-bar">
+      <button class="tab-btn active" data-tab="notes">📚 নোট ও বোর্ড প্রশ্ন</button>
+      <button class="tab-btn" data-tab="formulas">📐 HSC ফর্মুলা শিট</button>
+      <button class="tab-btn" data-tab="practical">🧪 ল্যাব ও ভাইভা গাইড</button>
     </div>
 
-    <div id="resGrid" class="grid-3"></div>
-
-    <!-- HSC Science ফর্মুলা ও শর্টকাট শিট -->
-    <section id="formula-section" class="card" style="margin-bottom:2.1rem;">
-      <div class="section-header" style="margin-bottom:0.2rem;">
-        <h2>📐 HSC Science ফর্মুলা ও শর্টকাট শিট</h2>
-        <span class="tag">Quick Revision</span>
-      </div>
-      <div class="grid-2" style="margin-bottom:0;">
-        <div style="display:flex; flex-direction:column; gap:0.5rem;">
-          <div class="formula-line"><strong>Physics:</strong> $v = u + at$, $s = ut + \frac{1}{2}at^2$, $F = ma$, $\tau = r \times F$</div>
-          <div class="formula-line"><strong>Higher Math:</strong> $\frac{d}{dx}(x^n) = nx^{n-1}$, $\int x^n\,dx = \frac{x^{n+1}}{n+1} + c$, মূলদ্বয়ের যোগফল $= -\frac{b}{a}$</div>
+    <!-- TAB 1: Notes & Drive Links -->
+    <section id="tab-notes" class="tab-panel active">
+      <div class="toolbar">
+        <input id="searchRes" type="text" class="input" placeholder="টপিক, অধ্যায় বা বিষয় দিয়ে খোঁজো..." />
+        <div id="subPills" class="pill-group">
+          <button class="pill active" data-sub="ALL">সব</button>
+          <button class="pill" data-sub="Physics">Physics</button>
+          <button class="pill" data-sub="Chemistry">Chemistry</button>
+          <button class="pill" data-sub="Higher Math">Higher Math</button>
+          <button class="pill" data-sub="Biology">Biology</button>
+          <button class="pill" data-sub="ICT">ICT</button>
         </div>
-        <div style="display:flex; flex-direction:column; gap:0.5rem;">
-          <div class="formula-line"><strong>Chemistry:</strong> $PV = nRT$, $n = \frac{w}{M}$, $\text{pH} = -\log_{10}[\text{H}^+]$</div>
-          <div class="formula-line"><strong>ICT:</strong> ডিমরগ্যান: $(A+B)' = A'\cdot B'$, $(A\cdot B)' = A' + B'$; ফুল অ্যাডার: $S = A \oplus B \oplus C_{in}$</div>
+      </div>
+      <div id="resGrid" class="grid-3"></div>
+    </section>
+
+    <!-- TAB 2: Clean HTML Formula Sheet (Zero Raw LaTeX) -->
+    <section id="tab-formulas" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <span class="tag">Physics</span>
+          <h3>⚡ পদার্থবিজ্ঞান (গতিবিদ্যা ও বলবিদ্যা)</h3>
+          <div class="formula-list">
+            <div class="formula-item"><strong>গতির সমীকরণ:</strong> v = u + at &nbsp;|&nbsp; s = ut + ½at² &nbsp;|&nbsp; v² = u² + 2as</div>
+            <div class="formula-item"><strong>প্রাসের পাল্লা:</strong> R = (u² sin 2θ) / g &nbsp;|&nbsp; সর্বোচ্চ উচ্চতা H = (u² sin²θ) / 2g</div>
+            <div class="formula-item"><strong>নিউটনীয় বল:</strong> F = ma &nbsp;|&nbsp; টর্ক τ = r × F &nbsp;|&nbsp; কেন্দ্রমুখী বল F<sub>c</sub> = mv² / r</div>
+            <div class="formula-item"><strong>কাজ ও শক্তি:</strong> W = F·s cosθ &nbsp;|&nbsp; গতিশক্তি E<sub>k</sub> = ½mv² &nbsp;|&nbsp; বিভবশক্তি E<sub>p</sub> = mgh</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="tag">Higher Math</span>
+          <h3>📐 উচ্চতর গণিত (বীজগণিত ও ক্যালকুলাস)</h3>
+          <div class="formula-list">
+            <div class="formula-item"><strong>দ্বিঘাত সমীকরণ:</strong> ax² + bx + c = 0 &nbsp;→&nbsp; x = [−b ± √(b² − 4ac)] / 2a</div>
+            <div class="formula-item"><strong>মূলদ্বয়ের সম্পর্ক:</strong> α + β = −b/a &nbsp;|&nbsp; αβ = c/a</div>
+            <div class="formula-item"><strong>অন্তরীকরণ:</strong> d/dx (x<sup>n</sup>) = n·x<sup>n−1</sup> &nbsp;|&nbsp; d/dx (sin x) = cos x &nbsp;|&nbsp; d/dx (e<sup>x</sup>) = e<sup>x</sup></div>
+            <div class="formula-item"><strong>যোগজীকরণ:</strong> ∫ x<sup>n</sup> dx = x<sup>n+1</sup> / (n + 1) + C &nbsp;(n ≠ −1)</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="tag">Chemistry</span>
+          <h3>⚗️ রসায়ন (গ্যাস, মোল ও অ্যাসিড-ক্ষার)</h3>
+          <div class="formula-list">
+            <div class="formula-item"><strong>আদর্শ গ্যাস সূত্র:</strong> PV = nRT &nbsp;(R = 0.0821 L·atm·mol<sup>−1</sup>·K<sup>−1</sup>)</div>
+            <div class="formula-item"><strong>মোল সংখ্যা:</strong> n = w / M = V(L) / 22.4 (STP-তে) = N / N<sub>A</sub></div>
+            <div class="formula-item"><strong>ঘনমাত্রা ও লঘুকরণ:</strong> S = (1000 × w) / (M × V<sub>mL</sub>) &nbsp;|&nbsp; V<sub>1</sub>S<sub>1</sub> = V<sub>2</sub>S<sub>2</sub></div>
+            <div class="formula-item"><strong>pH সম্পর্ক:</strong> pH = −log<sub>10</sub>[H<sup>+</sup>] &nbsp;|&nbsp; pH + pOH = 14 (25°C-এ)</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="tag">ICT</span>
+          <h3>💻 তথ্য ও যোগাযোগ প্রযুক্তি (লজিক ও সংখ্যা)</h3>
+          <div class="formula-list">
+            <div class="formula-item"><strong>ডিমরগ্যানের উপপাদ্য:</strong> (A + B)' = A' · B' &nbsp;|&nbsp; (A · B)' = A' + B'</div>
+            <div class="formula-item"><strong>বুলিয়ান মৌলিক নিয়ম:</strong> A + A = A &nbsp;|&nbsp; A + A' = 1 &nbsp;|&nbsp; A · A' = 0</div>
+            <div class="formula-item"><strong>হাফ অ্যাডার:</strong> Sum = A ⊕ B &nbsp;|&nbsp; Carry = A · B</div>
+            <div class="formula-item"><strong>C ফরম্যাট স্পেসিফায়ার:</strong> int → %d &nbsp;|&nbsp; float → %f &nbsp;|&nbsp; double → %lf &nbsp;|&nbsp; char → %c</div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ল্যাব ও প্র্যাকটিক্যাল গাইড -->
-    <section id="routine-section" class="grid-2">
-      <div class="card">
-        <span class="tag">Practical Guide</span>
-        <h3>🧪 ব্যবহারিক খাতা লেখার নিয়ম</h3>
-        <p>১. ডান পৃষ্ঠায় উদ্দেশ্য, তত্ত্ব, যন্ত্রপাতি, কার্যপদ্ধতি ও সতর্কতা; বাম পৃষ্ঠায় পর্যবেক্ষণ ছক, হিসাব ও গ্রাফ।</p>
-        <p>২. একক (SI Unit) ও সিগনিফিক্যান্ট ফিগার ঠিক রাখো, কাটাকাটি এড়িয়ে পেন্সিলে গ্রাফ আঁকো।</p>
-      </div>
-      <div class="card">
-        <span class="tag">Viva Tips</span>
-        <h3>🎤 ভাইভা টিপস ও কাস্টম ড্রাইভ নোট</h3>
-        <p>যন্ত্রের মূল নীতি, সূত্রের চলকগুলোর অর্থ এবং সম্ভাব্য ত্রুটির কারণ পরিষ্কারভাবে বলার অনুশীলন করো।</p>
-        <div class="toolbar" style="margin-top:0.35rem; margin-bottom:0;">
-          <input id="customLinkTitle" type="text" class="input" placeholder="নোট বা ড্রাইভ লিংকের নাম" />
-          <input id="customLinkUrl" type="text" class="input" placeholder="https://drive.google.com/..." />
-          <button id="addDriveBtn" class="btn btn-primary">যুক্ত করো</button>
+    <!-- TAB 3: Practical & Viva Guide -->
+    <section id="tab-practical" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <span class="tag">Practical Notebook</span>
+          <h3>🧪 ব্যবহারিক খাতা লেখার সঠিক নিয়ম</h3>
+          <div class="formula-list">
+            <div class="formula-item"><strong>১. ডান পৃষ্ঠা (রুল করা):</strong> পরীক্ষার নাম, তারিখ, মূলতত্ত্ব, প্রয়োজনীয় যন্ত্রপাতি, কার্যপদ্ধতি, হিসাব, ফলাফল ও সতর্কতা।</div>
+            <div class="formula-item"><strong>২. বাম পৃষ্ঠা (সাদা):</strong> পেন্সিল দিয়ে পরিষ্কার চিত্র, পর্যবেক্ষণ ছক (Observation Table) এবং ল্যাব গ্রাফ।</div>
+            <div class="formula-item"><strong>৩. একক ও নির্ভুলতা:</strong> প্রতিটি মানের পাশে সঠিক SI একক লিখবে এবং ওভাররাইটিং এড়িয়ে চলবে।</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="tag">Viva Preparation</span>
+          <h3>🎤 ব্যবহারিক ভাইভায় ভালো করার টিপস</h3>
+          <div class="formula-list">
+            <div class="formula-item"><strong>১. মূলতত্ত্ব মুখস্থ রাখো:</strong> যে এক্সপেরিমেন্ট পেয়েছো তার মূল সূত্র এবং প্রতিটি প্রতীকের একক জেনে যাও।</div>
+            <div class="formula-item"><strong>২. যন্ত্রের লঘিষ্ঠ গণন:</strong> ভার্নিয়ার ধ্রুবক (VC), স্ক্রু-গজের লঘিষ্ঠ গণন (LC) ও টাইট্রেশন নির্দেশকের নাম সবচেয়ে বেশি ধরা হয়।</div>
+            <div class="formula-item"><strong>৩. আত্মবিশ্বাসী উত্তর:</strong> কোনো প্রশ্ন না জানলে অনুমান না করে ভদ্রভাবে বলো যে বিষয়টি মনে পড়ছে না।</div>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- Add Note / Drive Link Modal Overlay -->
+  <div id="addNoteOverlay" class="workspace-overlay">
+    <div class="workspace-shell">
+      <div class="workspace-header">
+        <button id="closeAddNoteBtn" class="btn btn-ghost btn-sm">← ফিরে যাও</button>
+        <div class="workspace-title">➕ নতুন নোট বা ড্রাইভ লিংক যুক্ত করো</div>
+        <span></span>
+      </div>
+      <div class="workspace-body">
+        <input id="noteTitle" type="text" class="input" placeholder="নোটের শিরোনাম (যেমন: Physics 1st Paper Vector Note)" />
+        <select id="noteSubject" class="select">
+          <option value="Physics">Physics</option>
+          <option value="Chemistry">Chemistry</option>
+          <option value="Higher Math">Higher Math</option>
+          <option value="Biology">Biology</option>
+          <option value="ICT">ICT</option>
+        </select>
+        <input id="noteUrl" type="url" class="input" placeholder="Google Drive / PDF লিংক (ঐচ্ছিক)" />
+        <textarea id="noteDesc" rows="3" class="textarea" placeholder="সংক্ষিপ্ত বিবরণ বা গুরুত্বপূর্ণ পয়েন্ট লেখো..."></textarea>
+        <button id="saveNoteBtn" class="btn btn-primary">সেভ করো</button>
+      </div>
+    </div>
+  </div>
+
   <footer class="footer">
-    Boys KGCSC (Science) Academic Hub
+    © 2026 <strong>Boys of KGCSC</strong> • <a href="https://chat.whatsapp.com/ExPsQBleS1I7YBLDA3XM1g?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer">Official WhatsApp Group</a>
   </footer>
 
   <script src="script.js"></script>
   <script>
-    const DRIVE_KEY = "kgcsc_drive_items_v1";
-    const defaultAcademicItems = [
-      { title: "Physics — ভেক্টর, গতিবিদ্যা ও বোর্ড প্রশ্ন", subject: "Physics", kind: "Note & Board Q", url: "#" },
-      { title: "Chemistry — পরিমাণগত রসায়ন ও জৈব যৌগ শিট", subject: "Chemistry", kind: "Suggestion", url: "#" },
-      { title: "Higher Math — ম্যাট্রিক্স, ক্যালকুলাস ও কনিক্স", subject: "Higher Math", kind: "Formula & Q", url: "#" },
-      { title: "Biology — কোষ বিভাজন, জেনেটিক্স ও মানব শরীরতত্ত্ব", subject: "Biology", kind: "Lecture Note", url: "#" },
-      { title: "ICT — সংখ্যা পদ্ধতি, লজিক গেট ও C প্রোগ্রামিং", subject: "ICT", kind: "Exam Guide", url: "#" }
+    // Tab Switching
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabName));
+      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === `tab-${tabName}`));
+    }
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+    const urlTab = new URLSearchParams(window.location.search).get("tab");
+    if (urlTab && ["notes", "formulas", "practical"].includes(urlTab)) {
+      switchTab(urlTab);
+    }
+
+    // Notes & Drive Resources
+    const NOTES_KEY = "kgcsc_academic_notes_v3";
+    const defaultResources = [
+      {
+        title: "ভেক্টর, নিউটনীয় বলবিদ্যা ও বোর্ড প্রশ্ন",
+        subject: "Physics",
+        desc: "ডট-ক্রস গুণফল, আপেক্ষিক বেগ ও ঢাকা বোর্ডের সৃজনশীল অনুশীলন শিট।",
+        url: ""
+      },
+      {
+        title: "পরিমাণগত রসায়ন ও জৈব যৌগ শর্ট নোট",
+        subject: "Chemistry",
+        desc: "টাইট্রেশন গণনা, জারণ-বিজারণ সমতা এবং গুরুত্বপূর্ণ বিক্রিয়া তালিকা।",
+        url: ""
+      },
+      {
+        title: "ম্যাট্রিক্স, অন্তরীকরণ ও যোগজীকরণ সাজেশন",
+        subject: "Higher Math",
+        desc: "লিমিট, ডেরিভেটিভ, ক্ষেত্রফল নির্ণয় এবং গুরুত্বপূর্ণ বোর্ড অঙ্কসমূহ।",
+        url: ""
+      },
+      {
+        title: "কোষ বিভাজন, জেনেটিক্স ও মানব শরীরতত্ত্ব",
+        subject: "Biology",
+        desc: "মাইটোসিস-মিয়োসিস পার্থক্য, রক্ত সঞ্চালন ও পরিপাকতন্ত্র রিভিশন নোট।",
+        url: ""
+      },
+      {
+        title: "সংখ্যা পদ্ধতি, লজিক গেট ও C প্রোগ্রামিং",
+        subject: "ICT",
+        desc: "বুলিয়ান সরলীকরণ, হাফ/ফুল অ্যাডার, HTML টেবিল ও C লুপ প্র্যাকটিস।",
+        url: ""
+      }
     ];
 
     let activeSub = "ALL";
 
-    function getAcademicItems() {
+    function getAllNotes() {
       try {
-        const extra = JSON.parse(localStorage.getItem(DRIVE_KEY) || "[]");
-        return [...extra, ...defaultAcademicItems];
+        const extra = JSON.parse(localStorage.getItem(NOTES_KEY) || "[]");
+        return [...extra, ...defaultResources];
       } catch {
-        return [...defaultAcademicItems];
+        return [...defaultResources];
       }
     }
 
-    function renderAcademic() {
+    function renderNotes() {
       const q = document.getElementById("searchRes").value.trim().toLowerCase();
       const grid = document.getElementById("resGrid");
-      const list = getAcademicItems().filter((item) => {
+      const list = getAllNotes().filter((item) => {
         const okSub = activeSub === "ALL" || item.subject === activeSub;
-        const okQ = !q || item.title.toLowerCase().includes(q) || item.subject.toLowerCase().includes(q);
+        const okQ = !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.desc.toLowerCase().includes(q) ||
+          item.subject.toLowerCase().includes(q);
         return okSub && okQ;
       });
 
-      grid.innerHTML = list.map((item) => `
-        <div class="card">
-          <span class="tag">${item.subject} • ${item.kind}</span>
-          <h3>${item.title}</h3>
-          <p>ড্রাইভ লিংক বা নোট রেফারেন্স সংরক্ষিত আছে।</p>
-          <div class="btn-row" style="margin-top:auto;">
-            <button class="btn btn-ghost" style="padding:0.4rem 0.75rem; font-size:0.84rem;" onclick="copyText('${item.title} (${item.url})', 'লিংক/তথ্য কপি হয়েছে!')">কপি করো</button>
+      if (!list.length) {
+        grid.innerHTML = `<div class="card"><p>এই ফিল্টারে কোনো নোট পাওয়া যায়নি।</p></div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map((item, idx) => `
+        <article class="card">
+          <span class="tag">${escapeHtml(item.subject)}</span>
+          <h3>${escapeHtml(item.title)}</h3>
+          <p>${escapeHtml(item.desc)}</p>
+          <div class="btn-row" style="margin-top:auto; padding-top:0.4rem;">
+            ${item.url ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">ড্রাইভ খোলো ↗</a>` : ""}
+            <button class="btn btn-ghost btn-sm" onclick="copyNoteByIdx(${idx})">নোট কপি</button>
+            ${item.id ? `<button class="btn btn-ghost btn-sm" onclick="deleteNote('${escapeHtml(item.id)}')">ডিলিট</button>` : ""}
           </div>
-        </div>
+        </article>
       `).join("");
     }
 
-    document.getElementById("searchRes").addEventListener("input", renderAcademic);
-    document.querySelectorAll("#subPills .pill").forEach((p) => {
-      p.addEventListener("click", () => {
-        document.querySelectorAll("#subPills .pill").forEach((x) => x.classList.remove("active"));
-        p.classList.add("active");
-        activeSub = p.dataset.sub;
-        renderAcademic();
+    function copyNoteByIdx(idx) {
+      const item = getAllNotes()[idx];
+      if (!item) return;
+      copyText(`${item.title}\n${item.desc}${item.url ? "\n" + item.url : ""}`, "নোট কপি হয়েছে!");
+    }
+
+    function deleteNote(id) {
+      let extra = [];
+      try { extra = JSON.parse(localStorage.getItem(NOTES_KEY) || "[]"); } catch {}
+      localStorage.setItem(NOTES_KEY, JSON.stringify(extra.filter((n) => n.id !== id)));
+      renderNotes();
+      showToast("নোট মুছে ফেলা হয়েছে");
+    }
+
+    document.getElementById("searchRes").addEventListener("input", renderNotes);
+    document.querySelectorAll("#subPills .pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll("#subPills .pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        activeSub = pill.dataset.sub;
+        renderNotes();
       });
     });
 
-    document.getElementById("addDriveBtn").addEventListener("click", () => {
-      const title = document.getElementById("customLinkTitle").value.trim();
-      const url = document.getElementById("customLinkUrl").value.trim() || "#";
-      if (!title) {
-        showToast("শিরোনাম লিখুন");
+    // Modal handlers
+    const overlay = document.getElementById("addNoteOverlay");
+    document.getElementById("openAddNoteBtn").addEventListener("click", () => overlay.classList.add("active"));
+    document.getElementById("closeAddNoteBtn").addEventListener("click", () => overlay.classList.remove("active"));
+
+    document.getElementById("saveNoteBtn").addEventListener("click", () => {
+      const title = document.getElementById("noteTitle").value.trim();
+      const subject = document.getElementById("noteSubject").value;
+      const url = document.getElementById("noteUrl").value.trim();
+      const desc = document.getElementById("noteDesc").value.trim();
+      if (!title || !desc) {
+        showToast("শিরোনাম ও বিবরণ উভয়ই দাও");
         return;
       }
       let extra = [];
-      try { extra = JSON.parse(localStorage.getItem(DRIVE_KEY) || "[]"); } catch {}
-      extra.unshift({ title, subject: "Physics", kind: "Drive Link", url });
-      localStorage.setItem(DRIVE_KEY, JSON.stringify(extra));
-      document.getElementById("customLinkTitle").value = "";
-      document.getElementById("customLinkUrl").value = "";
-      renderAcademic();
-      showToast("ড্রাইভ রিসোর্স যুক্ত হয়েছে");
+      try { extra = JSON.parse(localStorage.getItem(NOTES_KEY) || "[]"); } catch {}
+      extra.unshift({ id: "n_" + Date.now(), title, subject, url, desc });
+      localStorage.setItem(NOTES_KEY, JSON.stringify(extra));
+      document.getElementById("noteTitle").value = "";
+      document.getElementById("noteUrl").value = "";
+      document.getElementById("noteDesc").value = "";
+      overlay.classList.remove("active");
+      switchTab("notes");
+      renderNotes();
+      showToast("নতুন নোট সেভ হয়েছে");
     });
 
-    renderAcademic();
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") overlay.classList.remove("active");
+    });
+
+    renderNotes();
   </script>
 </body>
-</html>
+  </html>
+  
